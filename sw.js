@@ -1,8 +1,8 @@
 // Garde les pages sur l'appareil : réseau d'abord, copie locale si hors connexion
-const CACHE = 'mpouck-v47';
+const CACHE = 'mpouck-v70';
 const FILES = ['./', 'index.html', 'pages/blog.html', 'pages/contact.html', 'pages/a-propos.html', 'pages/confidentialite.html', 'pages/conditions.html', 'articles/le-pouvoir-des-bonnes-habitudes.html',
-  'css/style.css', 'css/pages.css', 'css/article.css',
-  'js/articles.js', 'js/images.js', 'js/stats.js', 'js/main.js', 'js/avis.js', 'js/contact.js', 'js/blog.js', 'js/choix.js', 'js/article.js', 'js/search.js', 'js/menu.js', 'js/track.js', 'js/profil.js', 'js/lecteurs.js', 'js/mes.js',
+  'articles/la-revolte.html', 'css/style.css', 'css/pages.css', 'css/article.css',
+  'js/articles.js', 'js/images.js', 'js/stats.js', 'js/main.js', 'js/avis.js', 'js/contact.js', 'js/blog.js', 'js/choix.js', 'js/article.js', 'js/search.js', 'js/menu.js', 'js/confort.js', 'js/analytics.js', 'js/track.js', 'js/profil.js', 'js/lecteurs.js', 'js/mes.js',
   'img/logo-stylo.webp', 'img/hero0.jpg', 'img/auteur.svg'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 // Les images sont gardées à part : une fois téléchargées, elles sont lues sur l'appareil

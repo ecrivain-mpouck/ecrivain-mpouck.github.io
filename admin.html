@@ -24,6 +24,7 @@
           Mot de passe
           <input type="password" id="pass" required autocomplete="current-password" />
         </label>
+        <label><input type="checkbox" id="rester" checked style="width:auto" /> Rester connecté sur cet appareil</label>
         <button>Se connecter</button>
       </form>
       <p id="msg" role="status"></p>
@@ -106,8 +107,8 @@
           <h2>Commentaires</h2>
           <div class="bar">
             <select id="filter" aria-label="Filtre">
-              <option value="0">En attente</option>
               <option value="1">Publiés</option>
+              <option value="0">Masqués ou en attente</option>
             </select>
           </div>
           <div id="comments"></div>
@@ -162,9 +163,9 @@
       </div>
     </main>
     <script src="js/dashboard.js"></script>
+    <script src="js/admin.js"></script>
     <script src="js/plus.js"></script>
     <script src="js/alarme.js"></script>
-    <script src="js/admin.js"></script>
     <script src="js/choix.js"></script>
   </body>
 </html>

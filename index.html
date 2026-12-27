@@ -3,6 +3,15 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
+<!-- Google Analytics (la mesure reste coupée si le visiteur l’a désactivée) -->
+<script>
+try { if (localStorage.getItem('mesure') === 'non') window['ga-disable-G-933SHS0Y8R'] = true; } catch (e) {}
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-933SHS0Y8R');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-933SHS0Y8R"></script>
     <meta content="width=device-width,initial-scale=1" name="viewport" />
     <title>ÉCRIVAIN-MPOUCK — Partagez des idées, inspirez</title>
     <link
@@ -12,9 +21,11 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
     <link href="css/style.css" rel="stylesheet" />
     <link href="css/pages.css" rel="stylesheet" />
-      <meta name="description" content="ÉCRIVAIN-MPOUCK, le blog de Mpouck Jho Chadrack : des articles clairs sur les bonnes habitudes, le voyage, la tech et le travail." />
+      <meta name="description" content="ÉCRIVAIN-MPOUCK, le blog de Mpouck Jho : des articles clairs sur les bonnes habitudes, le voyage, la tech et le travail." />
     <link rel="icon" type="image/png" href="img/favicon.png" />
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+      <script src="js/confort.js"></script>
+      <script src="js/analytics.js"></script>
   </head>
   <body id="accueil">
     <!-- ===== En-tête et menu ===== -->
@@ -101,6 +112,126 @@
           </div>
           <div class="posts">
             <article class="post pcard">
+              <img onerror="this.onerror=null;this.src='img/hero0.jpg'" alt="Des manifestants lèvent les mains" src="https://unsplash.com/photos/ZyniVuEhxVk/download?force=true&w=1000" />
+              <span class="badge">LITTÉRATURE</span>
+              <h3>La révolte : une liberté qui se paie</h3>
+              <p>Dire non peut libérer, mais aussi exposer.</p>
+              <div class="stats">
+                <div role="link" tabindex="0" aria-label="Note : –" title="Note">
+                  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />
+                  </svg>
+                  –
+                </div>
+                <div role="link" tabindex="0" aria-label="Commentaires : 0" title="Commentaires">
+                  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 11.5a8.5 8 0 0 1-12 7.3L3 21l1.8-5A8.5 8 0 1 1 21 11.5z" />
+                  </svg>
+                  0
+                </div>
+                <div role="link" tabindex="0" aria-label="Vues : 0" title="Vues">
+                  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  0
+                </div>
+              </div>
+              <button>
+                <svg
+                  aria-hidden="true"
+                  fill="none"
+                  height="18"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                  width="18"
+                >
+                  <path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zv14"></path>
+                </svg>
+                Lire l’article
+              </button>
+            </article>
+            <article class="post pcard">
+              <img onerror="this.onerror=null;this.src='img/hero0.jpg'" alt="Pile de livres reliés" src="https://unsplash.com/photos/9T346Ij4kGk/download?force=true&w=1000" />
+              <span class="badge">LITTÉRATURE</span>
+              <h3>La littérature congolaise : une voix au-delà des frontières</h3>
+              <p>Sept auteurs à découvrir et leurs œuvres majeures.</p>
+              <div class="stats">
+                <div role="link" tabindex="0" aria-label="Note : –" title="Note">
+                  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />
+                  </svg>
+                  –
+                </div>
+                <div role="link" tabindex="0" aria-label="Commentaires : 0" title="Commentaires">
+                  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 11.5a8.5 8 0 0 1-12 7.3L3 21l1.8-5A8.5 8 0 1 1 21 11.5z" />
+                  </svg>
+                  0
+                </div>
+                <div role="link" tabindex="0" aria-label="Vues : 0" title="Vues">
+                  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  0
+                </div>
+              </div>
+              <button>
+                <svg
+                  aria-hidden="true"
+                  fill="none"
+                  height="18"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                  width="18"
+                >
+                  <path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zv14"></path>
+                </svg>
+                Lire l’article
+              </button>
+            </article>
+<article class="post pcard">
+              <img onerror="this.onerror=null;this.src='img/hero0.jpg'" alt="Photo d’illustration" src="https://unsplash.com/photos/2dy2TibmRr8/download?force=true&w=1000" />
+              <span class="badge">TRAVAIL</span>
+              <h3>Enseignants communautaires : les oubliés de l’école congolaise</h3>
+              <p>Ils soutiennent l’école, et leurs bourses se font attendre.</p>
+              <div class="stats">
+                <div role="link" tabindex="0" aria-label="Note : –" title="Note">
+                  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />
+                  </svg>
+                  –
+                </div>
+                <div role="link" tabindex="0" aria-label="Commentaires : 0" title="Commentaires">
+                  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 11.5a8.5 8 0 0 1-12 7.3L3 21l1.8-5A8.5 8 0 1 1 21 11.5z" />
+                  </svg>
+                  0
+                </div>
+                <div role="link" tabindex="0" aria-label="Vues : 0" title="Vues">
+                  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  0
+                </div>
+              </div>
+              <button>
+                <svg
+                  aria-hidden="true"
+                  fill="none"
+                  height="18"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                  width="18"
+                >
+                  <path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zv14"></path>
+                </svg>
+                Lire l’article
+              </button>
+            </article>
+<article class="post pcard">
               <img alt="Carnet, stylo et tasse posés sur un bureau" src="img/hero0.jpg" />
               <span class="badge">STYLE DE VIE</span>
               <h3>Le pouvoir des bonnes habitudes</h3>
@@ -154,7 +285,10 @@
             <i class="fa-solid fa-magnifying-glass"></i>
           </div>
         <div class="head"><h2>Articles populaires</h2><a href="pages/blog.html?tri=populaires">Tout voir →</a></div>
-<article class="mini" tabindex="0"><img alt="Carnet, stylo et tasse posés sur un bureau" loading="lazy" src="img/hero0.jpg" /><div><h3>Le pouvoir des bonnes habitudes</h3><small>15 mai 2025</small></div></article>
+<article class="mini" tabindex="0"><img onerror="if(!this.src.endsWith('img/hero0.jpg'))this.src='img/hero0.jpg'" alt="Carnet, stylo et tasse posés sur un bureau" loading="lazy" src="img/hero0.jpg" /><div><h3>Le pouvoir des bonnes habitudes</h3><small>15 mai 2025</small></div></article>
+<article class="mini" tabindex="0"><img onerror="this.onerror=null;this.src='img/hero0.jpg'" alt="" loading="lazy" src="https://unsplash.com/photos/9T346Ij4kGk/download?force=true&w=1000" /><div><h3>La littérature congolaise : une voix au-delà des frontières</h3><small>3 min de lecture</small></div></article>
+<article class="mini" tabindex="0"><img onerror="this.onerror=null;this.src='img/hero0.jpg'" alt="" loading="lazy" src="https://unsplash.com/photos/2dy2TibmRr8/download?force=true&w=1000" /><div><h3>Enseignants communautaires : les oubliés de l’école congolaise</h3><small>2 min de lecture</small></div></article>
+<article class="mini" tabindex="0"><img onerror="this.onerror=null;this.src='img/hero0.jpg'" alt="" loading="lazy" src="https://unsplash.com/photos/ZyniVuEhxVk/download?force=true&w=1000" /><div><h3>La révolte : une liberté qui se paie</h3><small>2 min de lecture</small></div></article>
 </aside>
       </div>
       <!-- ===== Catégories et auteur ===== -->
@@ -164,14 +298,14 @@
             <h2>Catégories</h2>
             <a href="pages/blog.html">Tout voir →</a>
           </div>
-          <div class="cats"><a href="pages/blog.html?cat=Style%20de%20vie"><span><svg viewbox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16zM4 8l4-4 3 3M14 17l3 3 3-3-3-3"></path></svg></span><b>Style de vie</b><small>1 article</small></a><a href="pages/blog.html?cat=Voyage"><span><svg viewbox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"></path></svg></span><b>Voyage</b><small>0 article</small></a><a href="pages/blog.html?cat=Tech"><span><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="7"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"></path></svg></span><b>Tech</b><small>0 article</small></a><a href="pages/blog.html?cat=Travail"><span><svg viewbox="0 0 24 24"><path d="M3 7h18v13H3zM9 7V4h6v3M7 16l3-4 3 2 4-5"></path></svg></span><b>Travail</b><small>0 article</small></a></div>
+          <div class="cats"><a href="pages/blog.html?cat=Style%20de%20vie"><span><svg viewbox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16zM4 8l4-4 3 3M14 17l3 3 3-3-3-3"></path></svg></span><b>Style de vie</b><small>1 article</small></a><a href="pages/blog.html?cat=Voyage"><span><svg viewbox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"></path></svg></span><b>Voyage</b><small>0 article</small></a><a href="pages/blog.html?cat=Tech"><span><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="7"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"></path></svg></span><b>Tech</b><small>0 article</small></a><a href="pages/blog.html?cat=Travail"><span><svg viewbox="0 0 24 24"><path d="M3 7h18v13H3zM9 7V4h6v3M7 16l3-4 3 2 4-5"></path></svg></span><b>Travail</b><small>1 article</small></a><a href="pages/blog.html?cat=Litt%C3%A9rature"><span><svg viewbox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"></path></svg></span><b>Littérature</b><small>1 article</small></a><a href="pages/blog.html?cat=%C3%89ducation"><span><svg viewbox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"></path></svg></span><b>Éducation</b><small>0 article</small></a><a href="pages/blog.html?cat=Culture"><span><svg viewbox="0 0 24 24"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"></path></svg></span><b>Culture</b><small>0 article</small></a><a href="pages/blog.html?cat=Sant%C3%A9"><span><svg viewbox="0 0 24 24"><path d="M12 20C5 15 3 12 3 8.500C3 4 9 3 12 7c3-4 9-3 9 1.500C21 12 19 15 12 20z"></path></svg></span><b>Santé</b><small>0 article</small></a></div>
         </section>
 <section class="panel"><div class="head"><h2>Tendances</h2><a href="pages/blog.html?tri=tendances">Tout voir →</a></div><ol><li><a href="#">Le pouvoir des bonnes habitudes</a></li></ol></section>
         <section class="panel author">
-          <img alt="Mpouck Jho Chadrack" class="" loading="lazy" data-photo src="img/auteur.svg" />
+          <img alt="Mpouck Jho" class="" loading="lazy" data-photo src="img/auteur.svg" />
           <div>
             <h2 class="script">
-              <span data-auteur="Salut, moi c’est ">Salut, moi c’est Mpouck Jho Chadrack</span>
+              <span data-auteur="Salut, moi c’est ">Salut, moi c’est Mpouck Jho</span>
             </h2>
             <p data-bio>
               J’écris et je raconte des histoires pour partager des idées qui inspirent et font la différence.
@@ -253,7 +387,7 @@
     <!-- ===== Pied de page ===== -->
     <section class="intro">
   <h2>Bienvenue sur ÉCRIVAIN-MPOUCK</h2>
-  <p>ÉCRIVAIN-MPOUCK est le blog de Mpouck Jho Chadrack, un espace pour découvrir le monde à travers les mots. Vous y trouverez des articles sur les bonnes habitudes, le style de vie, le voyage, la technologie et le travail, écrits dans un langage simple et accessible à tous.</p>
+  <p>ÉCRIVAIN-MPOUCK est le blog de <span data-auteur>Mpouck Jho</span>, un espace pour découvrir le monde à travers les mots. Vous y trouverez des articles sur les bonnes habitudes, le style de vie, la littérature, le voyage, la technologie et le travail, écrits dans un langage simple et accessible à tous.</p>
   <p>Chaque article cherche à vous apporter une idée claire et un conseil que vous pouvez essayer dès aujourd’hui. Prenez le temps de lire, puis partagez votre expérience dans les commentaires : vos questions et vos remarques aident à améliorer les prochains textes. Vous pouvez aussi vous abonner à la lettre d’information pour suivre la vie du blog.</p>
 </section>
 <footer id="contact" class="wrap site">
@@ -279,6 +413,7 @@
         </div>
         <div>
           <h4>Catégories</h4>
+          <a href="pages/blog.html?cat=Litt%C3%A9rature">Littérature</a>
           <a href="pages/blog.html?cat=Style%20de%20vie">Style de vie</a>
 <a href="pages/blog.html?cat=Voyage">Voyage</a>
 <a href="pages/blog.html?cat=Tech">Tech</a>
