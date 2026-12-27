@@ -4,9 +4,10 @@ const $ = s => document.querySelector(s);
 let token = sessionStorage.getItem('jeton'), comments = [];
 const el = (tag, text = '', cls = '') => { const e = document.createElement(tag); e.textContent = text; e.className = cls; return e; };
 
-async function rpc(name, body = {}) {
+async function rpc(name, body = {}, essai) {
   const r = await fetch(SB + '/rest/v1/rpc/' + name, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   const data = await r.json().catch(() => null);
+  if (r.status === 401 && !essai && await renouveler()) return rpc(name, body, true);
   if (r.status === 401) { logout(); throw new Error('Session expirée, reconnectez-vous.'); }
   if (!r.ok) throw new Error(r.status === 404 ? 'Exécutez d’abord Base/2-admin.sql dans Supabase.' : data?.message || 'Erreur ' + r.status);
   return data;
@@ -79,16 +80,43 @@ $('#login').onsubmit = async e => {
   try {
     const r = await fetch(SB + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: $('#mail').value.trim(), password: $('#pass').value }) });
     if (!r.ok) throw 0;
-    token = (await r.json()).access_token;
+    const session = await r.json();
+    token = session.access_token;
+    if ($('#rester').checked) localStorage.setItem('rester', session.refresh_token);
+    else localStorage.removeItem('rester');
     sessionStorage.setItem('jeton', token);
     $('#pass').value = '';
     load();
   } catch (err) { $('#msg').textContent = 'Connexion impossible. Vérifiez l’e-mail et le mot de passe.'; }
 };
-$('#out').onclick = () => { logout(); $('#msg').textContent = ''; };
+$('#out').onclick = () => {
+  // Déconnexion volontaire : on oublie l'appareil et on annule la session
+  fetch(SB + '/auth/v1/logout?scope=local', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + token } }).catch(() => {});
+  localStorage.removeItem('rester');
+  logout(); $('#msg').textContent = '';
+};
 $('#days').onchange = $('#reload').onclick = load;
 $('#filter').onchange = showComments;
-if (token) load();
+// « Rester connecté » : seul un jeton de renouvellement est gardé, jamais le mot de passe
+let renouvellement = null;
+function renouveler() {
+  const jeton = localStorage.getItem('rester');
+  if (!jeton) return Promise.resolve(false);
+  return renouvellement ||= (async () => {
+    try {
+      const r = await fetch(SB + '/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: jeton }) });
+      if (!r.ok) { if (r.status === 400 || r.status === 401) localStorage.removeItem('rester'); return false; }
+      const session = await r.json();
+      token = session.access_token;
+      sessionStorage.setItem('jeton', token);
+      localStorage.setItem('rester', session.refresh_token);
+      return true;
+    } catch (e) { return false; } // hors connexion : on réessaiera
+    finally { renouvellement = null; }
+  })();
+}
+setInterval(() => { if (token) renouveler(); }, 45 * 60 * 1000);
+renouveler().then(() => { if (token) load(); });
 
 // Profil de l'auteur
 let photo = null, filled = false;

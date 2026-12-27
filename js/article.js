@@ -8,9 +8,21 @@ document.querySelectorAll('[data-share]').forEach(a => {
   a.target = '_blank';
   a.rel = 'noopener';
 });
-$('#copy').onclick = () => navigator.clipboard.writeText(location.href)
-  .then(() => $('#copied').textContent = 'Lien copié.')
-  .catch(() => $('#copied').textContent = 'Copie impossible : utilisez la barre d’adresse.');
+// Copie du lien : deux méthodes, et le lien reste affiché au cas où le téléphone les ignore
+$('#copy').onclick = async () => {
+  const url = location.href, champ = document.createElement('input');
+  champ.value = url; champ.readOnly = true;
+  champ.setAttribute('aria-label', 'Lien de l’article');
+  champ.style.cssText = 'display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:10px';
+  champ.onfocus = () => champ.select();
+  $('#copied').replaceChildren('', champ);
+  champ.focus({ preventScroll: true });
+  champ.setSelectionRange(0, url.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  if (!ok) try { await navigator.clipboard.writeText(url); ok = true; } catch (e) {}
+  $('#copied').firstChild.textContent = ok ? 'Lien copié. S’il manque, appuyez longuement ci-dessous.' : 'Appuyez longuement sur le lien ci-dessous pour le copier.';
+};
 
 // Autres articles : même fenêtre de lecture que le reste du site
 const reader = document.createElement('dialog');

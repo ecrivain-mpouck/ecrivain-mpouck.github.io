@@ -81,9 +81,9 @@ addEventListener('DOMContentLoaded', () => {
     }));
     // Articles populaires : choisis parmi TOUS les articles, selon les vues puis les commentaires
     const minis = [...document.querySelectorAll('.mini')];
-    const top = articles.map(a => a[0]).filter(t => get(t).vues > 0)
-      .sort((a, b) => get(b).vues - get(a).vues || get(b).commentaires - get(a).commentaires);
-    if (!top.length) return;
+    // Toujours 4 articles : ceux qui n’ont pas encore de vues complètent la liste
+    const top = articles.map(a => a[0])
+      .sort((a, b) => get(b).vues - get(a).vues || get(b).commentaires - get(a).commentaires).slice(0, 4);
     minis.forEach((m, i) => {
       const t = top[i];
       m.style.display = t ? '' : 'none';
@@ -212,7 +212,7 @@ addEventListener('DOMContentLoaded', () => {
       const r = await sb('commentaires', { article: title, nom: nom.value.trim(), email: email.value.trim(), texte: texte.value.trim() });
       if (!r.ok) throw r.status;
       form.reset();
-      msg.textContent = 'Merci. Votre commentaire sera publié après validation.';
+      msg.textContent = 'Merci. Votre commentaire est envoyé.';
     } catch (err) { msg.textContent = 'Envoi impossible. Réessayez plus tard.'; }
     btn.disabled = false;
   };

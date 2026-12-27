@@ -24,6 +24,15 @@
   const refresh = () => sb('avis?select=nom,texte&publie=eq.true&order=cree.desc&limit=8')
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(list => {
+      const neuf = JSON.stringify(list);
+      save('avis', list);
+      if (neuf !== affiche) render(list);
+    }).catch(() => {});
+
+  // Avis gardés sur l'appareil : affichés tout de suite, redessinés seulement s'ils changent
+  let affiche = '';
+  const render = list => {
+      affiche = JSON.stringify(list);
       rows = list;
       dots.replaceChildren();
       if (!rows.length) { quote.textContent = 'Aucun avis publié pour le moment. Donnez le vôtre !'; who.textContent = ''; return; }
@@ -32,7 +41,7 @@
         ...rows.map((x, i) => button('Avis ' + (i + 1), () => show(i))),
         button('Avis suivant', () => show(at + 1), 'arrow', '›'));
       show(Math.min(at, rows.length - 1));
-    }).catch(() => {});
+  };
 
   const open = button('Donner mon avis', () => {
     form.style.display = form.style.display === 'none' ? '' : 'none';
@@ -66,6 +75,11 @@
     send.disabled = false;
   };
 
+  // après les autres scripts, pour que les portraits soient disponibles
+  addEventListener('DOMContentLoaded', () => {
+    const garde = load('avis');
+    if (Array.isArray(garde)) render(garde);
+    refresh();
+  });
   refreshers.push(refresh);
-  refresh();
 })();

@@ -3,7 +3,7 @@
   const root = /\/(pages|articles)\//.test(location.pathname) ? '../' : '';
   const blog = root + 'pages/blog.html';
   const menus = {
-    'Catégories': [['Style de vie', blog + '?cat=' + encodeURIComponent('Style de vie')]],
+    'Catégories': [['Littérature', blog + '?cat=' + encodeURIComponent('Littérature')], ['Style de vie', blog + '?cat=' + encodeURIComponent('Style de vie')]],
     'Pages': [['Accueil', root + 'index.html'], ['Blog', blog], ['À propos', root + 'pages/a-propos.html'], ['Contact', root + 'pages/contact.html']]
   };
   const closeAll = () => document.querySelectorAll('.drop').forEach(d => {

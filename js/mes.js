@@ -21,7 +21,7 @@ addEventListener('DOMContentLoaded', () => {
   };
   const card = c => {
     const a = mk('article', '', 'com'), text = mk('p', c.texte), edit = mk('button', 'Modifier', 'btn');
-    a.append(mk('small', c.publie ? 'Publié' : 'En attente de validation'), text, edit);
+    a.append(mk('small', c.publie ? 'Publié' : 'Non publié'), text, edit);
     edit.type = 'button';
     edit.onclick = () => {
       const area = mk('textarea'), ok = mk('button', 'Enregistrer', 'btn'), cancel = mk('button', 'Annuler', 'btn'), status = mk('small');
@@ -34,12 +34,13 @@ addEventListener('DOMContentLoaded', () => {
       ok.onclick = async () => {
         const value = area.value.trim();
         if (!value) return;
+        if (value === c.texte) return a.replaceWith(card(c));
         ok.disabled = true;
         try {
           const r = await sb('rpc/modifier_commentaire', { p_jeton: c.jeton, p_texte: value });
           if (!r.ok) throw r.status;
-          a.replaceWith(card({ ...c, texte: value, publie: false }));
-          msg.textContent = 'Modification enregistrée. Elle sera publiée après validation.';
+          a.replaceWith(card({ ...c, texte: value }));
+          msg.textContent = 'Modification enregistrée.';
           dispatchEvent(new Event('online')); // actualise la liste publique
         } catch (e) { status.textContent = 'Modification impossible. Réessayez.'; ok.disabled = false; }
       };
@@ -59,8 +60,9 @@ addEventListener('DOMContentLoaded', () => {
       if (!r.ok) throw r.status;
       try { localStorage.setItem('mes-jetons', JSON.stringify([jeton, ...keys()].slice(0, 50))); } catch (err) {}
       form.reset();
-      msg.textContent = 'Merci. Votre commentaire sera publié après validation. Vous pouvez le modifier ci-dessus.';
+      msg.textContent = 'Merci, votre commentaire est envoyé. Vous pouvez le modifier ci-dessus.';
       await show();
+      dispatchEvent(new Event('online'));
     } catch (err) { msg.textContent = 'Envoi impossible. Réessayez plus tard.'; }
     btn.disabled = false;
   };
