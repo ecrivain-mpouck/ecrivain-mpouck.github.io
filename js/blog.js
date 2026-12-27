@@ -1,6 +1,9 @@
 (() => {
 const $ = s => document.querySelector(s);
 const root = $('#blog');
+// Filtres lus après # (une seule adresse pour les moteurs) ; les anciens liens en ? restent valables
+const params = new URLSearchParams(location.hash.includes('=') ? location.hash.slice(1) : location.search);
+addEventListener('hashchange', () => { if (location.hash.includes('=')) location.reload(); });
 const pic = i => window.DEMO?.[articles[i][0]]?.img || '../img/hero0.jpg';
 const cats = articles.map(a => window.DEMO?.[a[0]]?.cat || 'Style de vie');
 const stats = articles.map(() => ['–', 0, 0]);
@@ -26,7 +29,7 @@ const sorts = {
   commentaires: ['Plus commentés', (a, b) => stats[b][1] - stats[a][1]],
   titre: ['De A à Z', (a, b) => articles[a][0].localeCompare(articles[b][0], 'fr')]
 };
-let sort = new URLSearchParams(location.search).get('tri');
+let sort = params.get('tri');
 if (!Object.hasOwn(sorts, sort)) sort = 'recents';
 const bar = document.createElement('div');
 bar.id = 'sortbar';
@@ -63,7 +66,7 @@ $('#more').onclick = () => { limit += 8; render(); };
 const burger = $('#burger');
 if (burger && !burger.onclick) burger.onclick = () => burger.setAttribute('aria-expanded', $('#nav').classList.toggle('open'));
 render();
-const wanted = new URLSearchParams(location.search).get('cat');
+const wanted = params.get('cat');
 [...$('#chips').children].forEach(b => { if (b.textContent === wanted) b.click(); });
 
 // Aperçu en un seul fichier : bascule entre l’accueil et le blog
