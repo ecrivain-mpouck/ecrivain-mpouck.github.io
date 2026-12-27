@@ -71,7 +71,7 @@ blockquote img{width:20px;height:20px;border-radius:50%}
 .insta img{width:100%;height:69px;border-radius:4px}
 .site{background:#0d0e10;color:#bfc3c8;border-radius:12px;margin:17px 15px;padding:16px 52px;max-width:930px;font-size:8.5px}
 @media(min-width:961px){.site{margin-inline:auto}}
-.site h2,.site h4{color:#fff;margin-bottom:8px}
+.site h2,.site h3{color:#fff;margin-bottom:8px}
 .cols{display:grid;grid-template-columns:1.6fr 1.1fr 1.1fr 1.1fr 1.3fr;gap:16px;padding-bottom:18px}
 .cols>div>a{display:block;margin-bottom:2px}.cols p{margin-bottom:8px}.cols p i{margin-right:8px}
 .legal{display:flex;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #292c30;padding-top:16px}
