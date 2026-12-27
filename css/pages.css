@@ -81,3 +81,5 @@ blockquote footer .av img{width:100%;height:100%}
 
 /* Un seul article à la une : pas de flèches ni de points */
 #hdots:has(button:only-child),.hero:has(#hdots button:only-child) .ctrl{display:none}
+
+.intro{box-sizing:border-box;width:auto;max-width:860px;margin:32px auto;padding:0 20px;line-height:1.7;text-align:center}
