@@ -1,5 +1,5 @@
 // Garde les pages sur l'appareil : réseau d'abord, copie locale si hors connexion
-const CACHE = 'mpouck-v44';
+const CACHE = 'mpouck-v47';
 const FILES = ['./', 'index.html', 'pages/blog.html', 'pages/contact.html', 'pages/a-propos.html', 'pages/confidentialite.html', 'pages/conditions.html', 'articles/le-pouvoir-des-bonnes-habitudes.html',
   'css/style.css', 'css/pages.css', 'css/article.css',
   'js/articles.js', 'js/images.js', 'js/stats.js', 'js/main.js', 'js/avis.js', 'js/contact.js', 'js/blog.js', 'js/choix.js', 'js/article.js', 'js/search.js', 'js/menu.js', 'js/track.js', 'js/profil.js', 'js/lecteurs.js', 'js/mes.js',
