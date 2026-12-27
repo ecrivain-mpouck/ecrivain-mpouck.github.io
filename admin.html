@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Administration — ÉCRIVAIN-MPOUCK</title>
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <header>
+      <b>ÉCRIVAIN-MPOUCK</b>
+      <span>Administration</span>
+      <button id="out" hidden>Déconnexion</button>
+    </header>
+    <main>
+      <form id="login">
+        <h1>Connexion</h1>
+        <label>
+          E-mail
+          <input type="email" id="mail" required autocomplete="username" />
+        </label>
+        <label>
+          Mot de passe
+          <input type="password" id="pass" required autocomplete="current-password" />
+        </label>
+        <button>Se connecter</button>
+      </form>
+      <p id="msg" role="status"></p>
+      <div id="app" hidden>
+        <nav id="menu" aria-label="Rubriques">
+          <button type="button" data-vue="v-dash" aria-current="true">Tableau de bord</button>
+          <button type="button" data-vue="v-com" aria-current="false">Commentaires <span id="n-commentaires"></span></button>
+          <button type="button" data-vue="v-avis" aria-current="false">Avis <span id="n-avis"></span></button>
+          <button type="button" data-vue="v-msg" aria-current="false">Messages</button>
+          <button type="button" data-vue="v-ab" aria-current="false">Abonnés</button>
+          <button type="button" data-vue="v-profil" aria-current="false">Profil</button>
+        </nav>
+        <div id="contenu">
+        <div class="vue" id="v-dash">
+          <h1>Statistiques du site</h1>
+          <div class="bar">
+          <select id="days" aria-label="Période">
+            <option value="1">24 heures</option>
+            <option value="7" selected>7 jours</option>
+            <option value="30">30 jours</option>
+            <option value="365">1 an</option>
+          </select>
+          <button id="reload">Actualiser</button>
+          <button type="button" id="export">Exporter CSV</button>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="compter" />
+          Compter aussi les visites de cet appareil
+        </label>
+        <p id="cmsg" role="status"></p>
+          <p id="dmsg" role="status"></p>
+          <div id="jour"></div>
+          <div id="cards"></div>
+          <div class="card"><h2>Référents</h2><div id="referents"></div></div>
+          <div class="grille2">
+          <section>
+            <h2>Évolution de l’audience <small><span class="l-pages">■</span> pages vues · <span class="l-visiteurs">■</span> visiteurs</small></h2>
+            <div id="courbe"></div>
+          </section>
+          <section>
+            <h2>Nouveaux et fidèles</h2>
+            <div id="fidelite"></div>
+          </section>
+          <section>
+            <h2>Heures de visite (Brazzaville)</h2>
+            <div id="chaleur"></div>
+          </section>
+          <section>
+            <h2>Satisfaction des lecteurs</h2>
+            <div id="satisfaction"></div>
+          </section>
+          <section>
+            <h2>Visiteurs par pays</h2>
+            <div id="pays"></div>
+          </section>
+          <section>
+            <h2>Pages les plus vues</h2>
+            <div id="top_pages"></div>
+          </section>
+          <section>
+            <h2>Boutons et liens les plus cliqués</h2>
+            <div id="top_clics"></div>
+          </section>
+          <section>
+            <h2>Communauté</h2>
+            <div id="communaute"></div>
+          </section>
+        <section>
+          <h2>Notes des articles</h2>
+          <div id="notes"></div>
+        </section>
+        <section>
+          <h2>Qui a noté l’article</h2>
+          <div id="aimes"></div>
+        </section>
+          </div>
+        </div>
+        <div class="vue" id="v-com" hidden>
+        <section>
+          <h2>Commentaires</h2>
+          <div class="bar">
+            <select id="filter" aria-label="Filtre">
+              <option value="0">En attente</option>
+              <option value="1">Publiés</option>
+            </select>
+          </div>
+          <div id="comments"></div>
+        </section>
+        </div>
+        <div class="vue" id="v-avis" hidden>
+        <section>
+          <h2>Avis des lecteurs</h2>
+          <div id="avis_admin"></div>
+        </section>
+        </div>
+        <div class="vue" id="v-msg" hidden>
+        <section>
+          <h2>Messages reçus</h2>
+        <div id="messages"></div>
+      </section>
+        </div>
+        <div class="vue" id="v-ab" hidden>
+      <section>
+        <h2>Abonnés à la lettre</h2>
+          <div class="bar"><button id="copymails">Copier les adresses</button></div>
+          <div id="abonnes"></div>
+        </section>
+        </div>
+        <div class="vue" id="v-profil" hidden>
+        <section>
+          <h2>Profil de l’auteur</h2>
+          <form id="profil">
+            <img id="apercu" src="img/auteur.svg" alt="Photo de profil" width="96" height="96" />
+            <label>
+              Photo de profil
+              <input type="file" id="photo" accept="image/*" />
+            </label>
+            <label>
+              Nom de l’auteur
+              <input id="nom" maxlength="80" required />
+            </label>
+            <label>
+              Présentation
+              <textarea id="bio" maxlength="600" rows="4"></textarea>
+            </label>
+            <label>
+              E-mail de contact (visible par tous)
+              <input type="email" id="contact" maxlength="120" />
+            </label>
+            <button>Enregistrer le profil</button>
+            <p id="pmsg" role="status"></p>
+          </form>
+        </section>
+        </div>
+        </div>
+      </div>
+    </main>
+    <script src="js/dashboard.js"></script>
+    <script src="js/plus.js"></script>
+    <script src="js/alarme.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/choix.js"></script>
+  </body>
+</html>
