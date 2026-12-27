@@ -3,6 +3,15 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
+<!-- Google Analytics (la mesure reste coupée si le visiteur l’a désactivée) -->
+<script>
+try { if (localStorage.getItem('mesure') === 'non') window['ga-disable-G-933SHS0Y8R'] = true; } catch (e) {}
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-933SHS0Y8R');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-933SHS0Y8R"></script>
     <meta content="width=device-width,initial-scale=1" name="viewport" />
     <title>Contact — ÉCRIVAIN-MPOUCK</title>
     <meta name="description" content="Contactez ÉCRIVAIN-MPOUCK : une question, une suggestion ou un avis sur un article." />
@@ -15,6 +24,8 @@
     <link href="../css/pages.css" rel="stylesheet" />
       <link rel="icon" type="image/png" href="../img/favicon.png" />
     <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" />
+      <script src="../js/confort.js"></script>
+      <script src="../js/analytics.js"></script>
   </head>
   <body>
     <header class="wrap">
@@ -116,6 +127,7 @@
         </div>
         <div>
           <h4>Catégories</h4>
+          <a href="blog.html?cat=Litt%C3%A9rature">Littérature</a>
           <a href="blog.html?cat=Style%20de%20vie">Style de vie</a>
         </div>
         <div>

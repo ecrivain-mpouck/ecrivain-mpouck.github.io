@@ -3,6 +3,15 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
+<!-- Google Analytics (la mesure reste coupée si le visiteur l’a désactivée) -->
+<script>
+try { if (localStorage.getItem('mesure') === 'non') window['ga-disable-G-933SHS0Y8R'] = true; } catch (e) {}
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-933SHS0Y8R');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-933SHS0Y8R"></script>
     <meta content="width=device-width,initial-scale=1" name="viewport" />
     <title>Confidentialité — ÉCRIVAIN-MPOUCK</title>
     <meta name="description" content="Quelles données le blog ÉCRIVAIN-MPOUCK collecte, pourquoi et comment les faire supprimer." />
@@ -15,6 +24,8 @@
     <link href="../css/pages.css" rel="stylesheet" />
       <link rel="icon" type="image/png" href="../img/favicon.png" />
     <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" />
+      <script src="../js/confort.js"></script>
+      <script src="../js/analytics.js"></script>
   </head>
   <body>
     <header class="wrap">
@@ -68,8 +79,12 @@
     </header>
     <main class="wrap texte">
       <h1>Confidentialité</h1>
-      <p>Dernière mise à jour : 26 décembre 2026. Ce site est tenu par Mpouck Jho Chadrack.</p>
-      <h2>Ce que vous nous envoyez</h2>
+      <p>Dernière mise à jour : 27 décembre 2026. Ce site est tenu par <span data-auteur>Mpouck Jho</span>.</p>
+      <h2>Mesure d’audience avec Google Analytics</h2>
+<p>Nous utilisons Google Analytics pour compter les visites et savoir quelles pages sont lues. La mesure démarre dès votre arrivée sur le blog. Google dépose alors des cookies et traite des informations sur votre appareil, votre localisation approximative et votre navigation. Vous pouvez la désactiver avec le bouton ci-dessous.</p>
+<p>Le blog tient aussi ses propres statistiques : pages vues, clics, pays, site de provenance et un identifiant anonyme enregistré sur votre appareil.</p>
+<p><button type="button" class="btn" data-consent>Modifier mon choix</button></p>
+<h2>Ce que vous nous envoyez</h2>
       <ul>
         <li><strong>Commentaires :</strong> nom, adresse e-mail (non publiée) et texte.</li>
         <li><strong>Avis :</strong> nom et texte, publiés après validation.</li>
@@ -111,6 +126,7 @@
         </div>
         <div>
           <h4>Catégories</h4>
+          <a href="blog.html?cat=Litt%C3%A9rature">Littérature</a>
           <a href="blog.html?cat=Style%20de%20vie">Style de vie</a>
         </div>
         <div>
@@ -135,5 +151,6 @@
     <script src="../js/search.js"></script>
     <script src="../js/menu.js"></script>
     <script src="../js/track.js"></script>
-</body>
+    <script src="../js/profil.js"></script>
+  </body>
 </html>

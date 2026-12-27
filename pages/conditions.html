@@ -3,6 +3,15 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
+<!-- Google Analytics (la mesure reste coupée si le visiteur l’a désactivée) -->
+<script>
+try { if (localStorage.getItem('mesure') === 'non') window['ga-disable-G-933SHS0Y8R'] = true; } catch (e) {}
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-933SHS0Y8R');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-933SHS0Y8R"></script>
     <meta content="width=device-width,initial-scale=1" name="viewport" />
     <title>Conditions d’utilisation — ÉCRIVAIN-MPOUCK</title>
     <meta name="description" content="Les règles d’utilisation du blog ÉCRIVAIN-MPOUCK." />
@@ -15,6 +24,8 @@
     <link href="../css/pages.css" rel="stylesheet" />
       <link rel="icon" type="image/png" href="../img/favicon.png" />
     <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" />
+      <script src="../js/confort.js"></script>
+      <script src="../js/analytics.js"></script>
   </head>
   <body>
     <header class="wrap">
@@ -70,7 +81,7 @@
       <h1>Conditions d’utilisation</h1>
       <p>Dernière mise à jour : 26 décembre 2026.</p>
       <h2>Le site</h2>
-      <p>ÉCRIVAIN-MPOUCK est un blog tenu par Mpouck Jho Chadrack. En l’utilisant, vous acceptez ces règles.</p>
+      <p>ÉCRIVAIN-MPOUCK est un blog tenu par <span data-auteur>Mpouck Jho</span>. En l’utilisant, vous acceptez ces règles.</p>
       <h2>Contenus du blog</h2>
       <p>Les articles sont fournis à titre d’information. Vous pouvez partager leur lien et en citer un court extrait en indiquant la source. Toute autre reproduction demande l’accord de leur auteur.</p>
       <h2>Commentaires et avis</h2>
@@ -103,6 +114,7 @@
         </div>
         <div>
           <h4>Catégories</h4>
+          <a href="blog.html?cat=Litt%C3%A9rature">Littérature</a>
           <a href="blog.html?cat=Style%20de%20vie">Style de vie</a>
         </div>
         <div>
@@ -127,5 +139,6 @@
     <script src="../js/search.js"></script>
     <script src="../js/menu.js"></script>
     <script src="../js/track.js"></script>
-</body>
+    <script src="../js/profil.js"></script>
+  </body>
 </html>
