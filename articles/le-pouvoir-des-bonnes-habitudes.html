@@ -2,6 +2,15 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
+<!-- Google Analytics (la mesure reste coupée si le visiteur l’a désactivée) -->
+<script>
+try { if (localStorage.getItem('mesure') === 'non') window['ga-disable-G-933SHS0Y8R'] = true; } catch (e) {}
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-933SHS0Y8R');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-933SHS0Y8R"></script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Le pouvoir des bonnes habitudes — ÉCRIVAIN-MPOUCK</title>
     <meta
@@ -26,7 +35,7 @@
         "headline": "Le pouvoir des bonnes habitudes",
         "datePublished": "2025-05-15",
         "dateModified": "2026-12-26",
-        "author": { "@type": "Person", "name": "Mpouck Jho Chadrack" },
+        "author": { "@type": "Person", "name": "Mpouck Jho" },
         "image": "https://ecrivain-mpouck.github.io/img/hero0.jpg"
       }
     </script>
@@ -40,6 +49,8 @@
     <link href="../css/pages.css" rel="stylesheet" />
       <link rel="icon" type="image/png" href="../img/favicon.png" />
     <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" />
+      <script src="../js/confort.js"></script>
+      <script src="../js/analytics.js"></script>
   </head>
   <body>
     <header class="wrap">
@@ -100,9 +111,9 @@
           installer une habitude.
         </p>
         <div class="art-meta">
-          <img data-photo src="../img/auteur.svg" alt="" width="44" height="44" />
+          <img data-photo src="../img/auteur.svg" alt="Photo de Mpouck Jho, auteur de l’article" width="44" height="44" />
           <div>
-            <b data-auteur>Mpouck Jho Chadrack</b>
+            <b data-auteur>Mpouck Jho</b>
             <span class="pub"><time datetime="2025-05-15">15 mai 2025</time><em class="sep"> · </em><em class="duree">2 min de lecture</em></span>
             <span>
               Mis à jour le
@@ -198,13 +209,13 @@
           <img
             data-photo
             src="../img/auteur.svg"
-            alt="Mpouck Jho Chadrack"
+            alt="Mpouck Jho"
             width="72"
             height="72"
             loading="lazy"
           />
           <div>
-            <h2 data-auteur="À propos de ">À propos de Mpouck Jho Chadrack</h2>
+            <h2 data-auteur="À propos de ">À propos de Mpouck Jho</h2>
             <p data-bio>
               J’écris et je raconte des histoires pour partager des idées qui inspirent et font la différence.
             </p>
@@ -220,7 +231,7 @@
           <p id="msg" role="status"></p>
         </div>
         <h2 id="commentaires">Commentaires</h2>
-        <p>Aucun commentaire publié pour le moment. Chaque commentaire est relu avant publication.</p>
+        <p>Aucun commentaire publié pour le moment. Soyez le premier à réagir.</p>
         <form id="comment">
           <input required aria-label="Votre nom" placeholder="Votre nom" autocomplete="name" />
           <input
@@ -268,7 +279,12 @@
           </button>
         </div>
         <p id="copied" role="status"></p>
-</aside>
+<section aria-labelledby="alire">
+          <h2 id="alire">À lire aussi</h2>
+          <a class="art-rel" href="litterature-congolaise.html"><img onerror="this.onerror=null;this.src='../img/hero0.jpg'" src="https://unsplash.com/photos/9T346Ij4kGk/download?force=true&w=1000" alt="" width="56" height="56" loading="lazy" /><span><b>La littérature congolaise : une voix au-delà des frontières</b><small>3 min de lecture</small></span></a>
+          <a class="art-rel" href="enseignants-communautaires.html"><img onerror="this.onerror=null;this.src='../img/hero0.jpg'" src="https://unsplash.com/photos/2dy2TibmRr8/download?force=true&w=1000" alt="" width="56" height="56" loading="lazy" /><span><b>Enseignants communautaires : les oubliés de l’école congolaise</b><small>2 min de lecture</small></span></a>
+        </section>
+      </aside>
     </div>
     <footer id="contact" class="wrap site">
       <div class="cols">
@@ -293,6 +309,7 @@
         </div>
         <div>
           <h4>Catégories</h4>
+          <a href="../pages/blog.html?cat=Litt%C3%A9rature">Littérature</a>
           <a href="../pages/blog.html?cat=Style%20de%20vie">Style de vie</a>
         </div>
         <div>
