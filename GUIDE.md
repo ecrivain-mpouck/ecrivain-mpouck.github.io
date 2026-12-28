@@ -1,0 +1,190 @@
+# Guide du projet ÉCRIVAIN-MPOUCK
+
+À lire **avant toute modification**, que l’on soit une personne ou un assistant IA.
+État décrit : 28 décembre 2026 (version v43).
+
+---
+
+## 1. Les règles à ne jamais enfreindre
+
+1. **On ne modifie que ce qui est demandé.** Ne rien retirer, déplacer ou redessiner sans accord.
+2. **Accueil, « Derniers articles » : 4 cartes exactement**, les plus récemment publiées.
+3. **Toutes les cartes ont le même design** : image, catégorie, titre, résumé, statistiques, bouton « Lire l’article ».
+4. **Tous les articles ont** : Sommaire, Partager, À lire aussi, Lettre d’information.
+5. **Le titre d’un article est son identifiant.** Il doit être identique partout, au caractère près (apostrophes comprises). Le changer fait perdre le lien avec ses vues, notes et commentaires.
+6. **Aucun chiffre inventé** (vues, notes, commentaires, études).
+7. **On teste sur téléphone et sur grand écran** avant de mettre en ligne.
+8. **Aucun mot de passe ni clé secrète** dans les fichiers : le site est public, ce guide aussi.
+
+## 2. Structure du projet
+
+| Emplacement | Rôle |
+|---|---|
+| `index.html` | Page d’accueil |
+| `articles/` | Une page HTML par article |
+| `pages/` | Blog, À propos, Contact, Confidentialité, Conditions |
+| `css/style.css` | Design général |
+| `css/article.css` | Design des articles et colonne de droite |
+| `css/pages.css` | Design des pages secondaires |
+| `css/admin.css`, `admin.html`, `js/admin.js` | Administration |
+| `js/articles.js` | **Liste des articles** (titres, catégories, images, liens) |
+| `js/article.js` | Partage, sommaire, « À lire aussi », lettre d’information à droite |
+| `js/stats.js` | Vues, notes, commentaires, classements |
+| `js/lecteurs.js` | Abonnement à la lettre d’information |
+| `img/` | Images |
+| `sw.js` | Lecture hors ligne (cache) |
+| `sitemap.xml`, `llms.txt`, `robots.txt` | Référencement |
+| `Base/` | Script SQL de la base de données (Supabase) |
+
+Les noms de dossiers et de fichiers existants ne changent pas : des liens en dépendent.
+
+## 3. Identité visuelle
+
+**Couleurs**
+
+| Usage | Code |
+|---|---|
+| Vert principal (boutons, liens, catégories) | `#12877d` |
+| Vert foncé des liens dans le texte | `#0a6b62` |
+| Texte principal | `#17191c` |
+| Texte secondaire | `#5d646c` |
+| Fond des panneaux | `#f4f5f6` |
+| Pied de page | `#0d0e10` |
+
+**Polices** : `Source Serif 4` pour les titres, `Inter` pour le texte. Aucune autre.
+
+**Formes**
+- Panneaux : coins arrondis de 10 px. Images d’article : 12 px. Cartes de la colonne de droite : 16 px.
+- Bouton principal : fond vert, texte blanc.
+- Bouton « Lire l’article » : fond noir, texte blanc, forme de pilule.
+- Largeur maximale du contenu général : 960 px.
+
+**Écrans** : la colonne de droite apparaît à partir de 901 px. L’accueil a ses adaptations principales à 760 px.
+
+## 4. En-tête et pied de page (identiques partout)
+
+- En-tête : logo, « ÉCRIVAIN-MPOUCK », slogan « Des idées qui inspirent », menu (Accueil, Blog, Catégories, Pages, Contact), recherche, « S’abonner ».
+- Pied de page : présentation, Liens rapides, Catégories, Assistance, Contact, droits réservés.
+- Une modification de l’en-tête ou du pied de page se répète sur **toutes** les pages.
+
+## 5. Page d’accueil : ordre à respecter
+
+1. En-tête
+2. Bloc « À la une » (actuellement « Le pouvoir des bonnes habitudes »)
+3. « Derniers articles » (4 cartes) | Recherche et « Articles populaires » (4 maximum)
+4. Catégories | Tendances | Présentation de l’auteur
+5. Lettre d’information et avis des lecteurs | Instagram
+6. Texte de bienvenue
+7. Pied de page
+
+### Modèle d’une carte
+
+Toujours **copier une carte existante** (`<article class="post pcard">`) et garder cet ordre :
+
+1. `<img>` avec une description dans `alt`
+2. `<span class="badge">CATÉGORIE</span>`
+3. `<h3><a href="articles/nom.html">Titre exact</a></h3>`
+4. `<p>` résumé d’une phrase (2 lignes affichées)
+5. `<div class="stats">` : note, commentaires, vues, dans cet ordre
+6. `<button>` « Lire l’article »
+
+## 6. Page d’article
+
+**Base à copier :** `articles/la-revolte.html`.
+
+### Colonne principale, dans l’ordre
+
+1. Catégorie (`.art-cat`)
+2. Titre `<h1>`
+3. Chapô (`.art-lead`)
+4. Auteur, date, temps de lecture (`.art-meta`)
+5. Grande image et crédit (`figure.art-hero`)
+6. Texte avec des intertitres `<h2>`
+7. Sources, s’il y en a
+8. Note, étiquettes (`.art-tags`), présentation de l’auteur
+9. Lettre d’information (`id="newsletter"`)
+10. Commentaires (`id="commentaires"`)
+
+### Colonne de droite (`aside.art-side`), sur grand écran
+
+1. Sommaire
+2. Partager
+3. À lire aussi (4 articles)
+4. Lettre d’information
+
+### Sur téléphone
+
+- Le sommaire se place sous la grande image.
+- La lettre d’information reste dans l’article.
+- « Partager » et « À lire aussi » passent sous l’article.
+
+### Ce qui est automatique (`js/article.js`)
+
+- Le sommaire est créé à partir des `<h2>` (hors Sources et Commentaires). **Toujours utiliser `<h2>`** pour les grandes parties.
+- « À lire aussi » est rempli à partir de `js/articles.js`.
+- La lettre d’information est déplacée à droite sur grand écran. Il n’y en a qu’une : ne pas la dupliquer.
+
+À conserver : `<div class="wrap art-layout">`, les identifiants `newsletter`, `news`, `msg`, `commentaires`, `comment`, `alire`, et l’ordre des scripts en bas de page :
+`images`, `articles`, `stats`, `article`, `search`, `menu`, `track`, `profil`, `lecteurs`, `mes`.
+
+## 7. Images
+
+- Format `.webp`, largeur maximale 1600 px, idéalement moins de 250 Ko.
+- Nom clair, en minuscules, sans accent ni espace : `ceg-ntsou-vue-ensemble.webp`.
+- Indiquer `width`, `height` et `alt`.
+- Indiquer l’auteur sous la photo. Exemple : « CEG de Ntsou. Photo prise par Mpouck Jho Chadrack ».
+- Le style impose le format 3/2 aux images d’article. Pour une photo panoramique ou d’un autre format à ne pas déformer, ajouter `style="aspect-ratio:auto"`.
+- Ne publier une photo de personnes, surtout d’élèves, qu’avec l’accord nécessaire.
+
+## 8. Publier un nouvel article : liste complète
+
+- [ ] **Page** : créer `articles/mon-titre.html` à partir du modèle. Changer le titre de l’onglet, la description, l’adresse `canonical`, les balises `og:`, le bloc `application/ld+json`, la catégorie, la date et le contenu.
+- [ ] **Images** : les ajouter dans `img/`.
+- [ ] **`js/articles.js`, liste** : ajouter **en tête** de `articles` :
+
+```js
+["Titre exact","Résumé en une phrase.","mots clés pour la recherche"],
+```
+
+- [ ] **`js/articles.js`, fiche** : ajouter dans `window.DEMO` :
+
+```js
+"Titre exact":{cat:"Société",img:"/img/mon-image.webp",url:"articles/mon-titre.html"},
+```
+
+**Cette fiche est obligatoire** : la recherche, les catégories et « À lire aussi » en dépendent.
+
+- [ ] **`index.html`** : ajouter la carte en premier et **retirer la plus ancienne** (rester à 4).
+- [ ] **`pages/blog.html`** : ajouter la carte (ici, tous les articles restent).
+- [ ] **`sitemap.xml`** et **`llms.txt`** : ajouter l’adresse.
+- [ ] **`sw.js`** : ajouter la page et l’image principale à `FILES`, puis augmenter le numéro (`mpouck-v80` devient `mpouck-v81`).
+
+## 9. Modifier le code sans rien casser
+
+- Les fichiers JavaScript sont en grande partie **compressés sur une ligne**. Remplacer uniquement le passage concerné, ne jamais réécrire un fichier entier.
+- « Le pouvoir des bonnes habitudes » est **écrit en dur** dans `stats.js`, `article.js`, `search.js`, `blog.js` et `dashboard.js`. Ne pas renommer ni supprimer cet article sans adapter ces fichiers.
+- Ne jamais supposer que le premier article de la liste est « Les bonnes habitudes » : cette erreur avait mis les vues à zéro.
+- Ne pas toucher à `js/lecteurs.js` ni à `Base/` sans vérifier l’abonnement et les commentaires.
+- Partir de la **dernière version** du projet et conserver la précédente en sauvegarde.
+
+## 10. Contrôle avant mise en ligne
+
+- [ ] `python3 outils/verifier.py` répond « Tout est conforme. »
+- [ ] Accueil : 4 cartes identiques, chaque bouton ouvre le bon article.
+- [ ] « À la une » : vues et commentaires affichés.
+- [ ] Chaque article : sommaire visible sur téléphone et sur grand écran.
+- [ ] Colonne de droite complète.
+- [ ] Images nettes, non déformées, avec leur crédit.
+- [ ] Recherche, partage, lettre d’information et commentaires testés.
+- [ ] Aucun fichier manquant.
+
+## 11. Automatismes à ne pas retirer
+
+- **Catégories de l’accueil** : toujours **8**, sur 4 colonnes (Style de vie, Voyage, Tech, Travail, Littérature, Éducation, Culture, Santé). **Ne jamais en ajouter une à l’accueil.** Leurs compteurs sont automatiques.
+- **Nouvelle catégorie** (exemple : Société) : il suffit de la mettre dans la fiche de l’article. Elle apparaît sur la page Blog, ouverte par « Tout voir », avec toutes les autres.
+- **Recherche** : elle ouvre la page indiquée dans la fiche.
+- **Contrôle** : avant chaque mise en ligne, exécuter `python3 outils/verifier.py`. Il doit répondre « Tout est conforme. » Sur téléphone, demander à l’assistant de le lancer.
+
+## 12. Tenir ce guide à jour
+
+Toute nouvelle règle de design ou de structure est ajoutée ici dans la même version que la modification.
