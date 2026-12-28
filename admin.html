@@ -36,6 +36,7 @@
           <button type="button" data-vue="v-msg" aria-current="false">Messages</button>
           <button type="button" data-vue="v-ab" aria-current="false">Abonnés</button>
           <button type="button" data-vue="v-profil" aria-current="false">Profil</button>
+          <button type="button" data-vue="v-reg" aria-current="false">Réglages</button>
         </nav>
         <div id="contenu">
         <div class="vue" id="v-dash">
@@ -102,6 +103,13 @@
         </section>
           </div>
         </div>
+        <div class="vue" id="v-reg" hidden>
+        <section>
+          <h2>Réglages</h2>
+          <div id="reglages"></div>
+          <p id="rmsg" role="status"></p>
+        </section>
+        </div>
         <div class="vue" id="v-com" hidden>
         <section>
           <h2>Commentaires</h2>
@@ -167,5 +175,6 @@
     <script src="js/plus.js"></script>
     <script src="js/alarme.js"></script>
     <script src="js/choix.js"></script>
+  <script src="js/reglages-admin.js"></script>
   </body>
 </html>
