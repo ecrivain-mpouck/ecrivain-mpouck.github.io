@@ -28,3 +28,4 @@ html.livre main.art>p:not(.art-lead)+p{text-indent:1.6em}
 html.livre main.art>p:not(.art-lead):not(:has(+p)){margin-bottom:18px}
 html.livre main.art>p.premier::first-letter{float:left;font-size:3.3em;line-height:.9;padding:3px 6px 0 0;color:var(--teal)}
 .confort button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal)}
+.art-side .art-share button.btn{width:auto}
