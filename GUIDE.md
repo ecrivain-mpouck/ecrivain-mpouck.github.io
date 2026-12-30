@@ -185,6 +185,14 @@ Toujours **copier une carte existante** (`<article class="post pcard">`) et gard
 - **Recherche** : elle ouvre la page indiquée dans la fiche.
 - **Contrôle** : avant chaque mise en ligne, exécuter `python3 outils/verifier.py`. Il doit répondre « Tout est conforme. » Sur téléphone, demander à l’assistant de le lancer.
 
+## Notes et commentaires écrits dans les pages (référencement)
+
+- `outils/referencement.py` copie la note moyenne et les commentaires publiés dans chaque article (texte visible et JSON-LD).
+- `.github/workflows/referencement.yml` le lance toutes les 6 heures. Après avoir masqué ou supprimé un commentaire : onglet **Actions** de GitHub, puis **Run workflow**.
+- Ne pas modifier à la main ce qui est entre `<!--ref:...-->` et `<!--/ref:...-->`.
+- Avant de modifier un article, repartir de la version actuelle du dépôt GitHub : les pages changent toutes seules.
+- Ne pas ajouter les adresses e-mail, ni d’étoiles « produit » dans les données structurées.
+
 ## 12. Tenir ce guide à jour
 
 Toute nouvelle règle de design ou de structure est ajoutée ici dans la même version que la modification.
