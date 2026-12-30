@@ -29,3 +29,7 @@ html.livre main.art>p:not(.art-lead):not(:has(+p)){margin-bottom:18px}
 html.livre main.art>p.premier::first-letter{float:left;font-size:3.3em;line-height:.9;padding:3px 6px 0 0;color:var(--teal)}
 .confort button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal)}
 .art-side .art-share button.btn{width:auto}
+
+.art h3{font:700 18px/1.35 "Source Serif 4",serif;margin:22px 0 8px}.art ol{list-style:decimal;padding-left:24px;margin:0 0 16px}
+.art ol li{display:list-item;list-style:decimal;font:inherit;margin:0 0 6px;padding:0;border:0}.art ol li::marker{color:var(--teal)}
+.art-pdf{background:var(--soft);border-radius:10px;padding:20px;margin:0 0 24px}.art-pdf .btn{display:inline-block;margin-right:12px}.art-pdf small{display:inline-block;margin-top:8px;font-size:13px;color:#5d646c}
