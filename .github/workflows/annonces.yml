@@ -1,0 +1,32 @@
+name: Annoncer les nouveaux articles aux abonnés
+
+on:
+  push:
+    paths:
+      - "articles/**"
+  schedule:
+    - cron: "30 8 * * *"   # reprise chaque jour si un envoi n'est pas terminé
+  workflow_dispatch:
+    inputs:
+      essai:
+        description: "Essai : envoyer seulement à ma propre adresse"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: annonces
+
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 outils/annoncer.py
+        env:
+          ESSAI: ${{ inputs.essai }}
+          GMAIL_ADRESSE: ${{ secrets.GMAIL_ADRESSE }}
+          GMAIL_MOT_DE_PASSE: ${{ secrets.GMAIL_MOT_DE_PASSE }}
+          SUPABASE_CLE_SECRETE: ${{ secrets.SUPABASE_CLE_SECRETE }}
