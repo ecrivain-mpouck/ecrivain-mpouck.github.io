@@ -106,6 +106,27 @@ Toujours **copier une carte existante** (`<article class="post pcard">`) et gard
 9. Lettre d’information (`id="newsletter"`)
 10. Commentaires (`id="commentaires"`)
 
+### Date de modification (obligatoire à chaque modification)
+
+Dès qu’on modifie le contenu d’une page, indiquer la date de la modification.
+
+**Article :** deux endroits, avec la même date.
+
+1. Dans `.art-meta`, juste après `<span class="pub">…</span>`, à l’intérieur du même `<div>` (ajouter ce bloc, ou changer la date s’il existe déjà) :
+
+```html
+<span>
+  Mis à jour le
+  <time datetime="AAAA-MM-JJ">JJ mois AAAA</time>
+</span>
+```
+
+2. Dans le bloc `application/ld+json` : `"dateModified": "AAAA-MM-JJ"`.
+
+Ne jamais changer la date de publication (`datePublished`). Modèle : `articles/le-pouvoir-des-bonnes-habitudes.html`.
+
+**Autre page** (`index.html`, `pages/`) : préciser aussi la date de modification.
+
 ### Colonne de droite (`aside.art-side`), sur grand écran
 
 1. Sommaire
@@ -212,3 +233,10 @@ Toujours **copier une carte existante** (`<article class="post pcard">`) et gard
 
 Toute nouvelle règle de design ou de structure est ajoutée ici dans la même version que la modification.
 - Recherches sur le site : `Base/15-recherches.sql`, à exécuter une fois dans Supabase.
+
+## Sources et définitions dans les articles
+
+- Chaque source a un lien cliquable ; les sources issues des réseaux sociaux renvoient toujours à la publication citée.
+- Les termes importants renvoient à une définition sur un site de référence (classe `def`), à la première occurrence.
+- Mettre en gras (`<strong>`) les mots et les faits importants, à leur première occurrence.
+- Ne jamais inventer une adresse : vérifier chaque lien avant publication.
