@@ -194,6 +194,21 @@ Toujours **copier une carte existante** (`<article class="post pcard">`) et gard
 - Avant de modifier un article, repartir de la version actuelle du dépôt GitHub : les pages changent toutes seules.
 - Ne pas ajouter les adresses e-mail, ni d’étoiles « produit » dans les données structurées.
 
+## Annonce des articles aux abonnés
+
+- `.github/workflows/annonces.yml` lance `outils/annoncer.py` quand un fichier de `articles/` change, et une fois par jour.
+- Un article n’est envoyé qu’une fois (table `annonces`). Base : `Base/12-annonces.sql`.
+- Secrets GitHub : `GMAIL_ADRESSE`, `GMAIL_MOT_DE_PASSE`, `SUPABASE_CLE_SECRETE`. Ne jamais les écrire dans un fichier.
+- Essai sans toucher aux abonnés : **Actions**, ce workflow, **Run workflow**, case « Essai » cochée.
+- Désabonnement : `pages/desabonnement.html`.
+
+## Statistiques détaillées (administration)
+
+- Onglet « Analyse » de `admin.html` : `js/analyse.js`, styles dans `css/admin.css`.
+- Base : `Base/14-statistiques-detaillees.sql`, à exécuter une fois dans Supabase.
+- Toucher un titre ouvre la fiche de l’article.
+
 ## 12. Tenir ce guide à jour
 
 Toute nouvelle règle de design ou de structure est ajoutée ici dans la même version que la modification.
+- Recherches sur le site : `Base/15-recherches.sql`, à exécuter une fois dans Supabase.

@@ -31,6 +31,7 @@
       <div id="app" hidden>
         <nav id="menu" aria-label="Rubriques">
           <button type="button" data-vue="v-dash" aria-current="true">Tableau de bord</button>
+          <button type="button" id="a-onglet" data-vue="v-ana" aria-current="false">Analyse</button>
           <button type="button" data-vue="v-com" aria-current="false">Commentaires <span id="n-commentaires"></span></button>
           <button type="button" data-vue="v-avis" aria-current="false">Avis <span id="n-avis"></span></button>
           <button type="button" data-vue="v-msg" aria-current="false">Messages</button>
@@ -103,6 +104,15 @@
         </section>
           </div>
         </div>
+        <div class="vue" id="v-ana" hidden>
+<h1>Analyse</h1>
+<div id="a-onglets"><button type="button" data-o="trafic" aria-current="true">Trafic</button><button type="button" data-o="tendances" aria-current="false">Tendances</button><button type="button" data-o="abonnes" aria-current="false">Abonnés</button></div>
+<select id="a-per" aria-label="Période"><option value="1">Aujourd’hui</option><option value="semaine">Cette semaine</option><option value="mois">Ce mois</option><option value="annee">Cette année</option><option value="7" selected>7 derniers jours</option><option value="30">30 derniers jours</option><option value="365">12 derniers mois</option><option value="1095">3 dernières années</option><option value="perso">Personnalisé</option></select>
+<div class="bar"><input type="date" id="a-debut" aria-label="Début"><input type="date" id="a-fin" aria-label="Fin"></div>
+<div class="bar"><button type="button" id="a-prec">‹ Précédent</button><button type="button" id="a-suiv">Suivant ›</button></div>
+<p id="a-msg" role="status"></p>
+<div id="a-corps"></div>
+</div>
         <div class="vue" id="v-reg" hidden>
         <section>
           <h2>Réglages</h2>
@@ -170,11 +180,13 @@
         </div>
       </div>
     </main>
+    <script src="js/articles.js"></script>
     <script src="js/dashboard.js"></script>
     <script src="js/admin.js"></script>
     <script src="js/plus.js"></script>
     <script src="js/alarme.js"></script>
     <script src="js/choix.js"></script>
   <script src="js/reglages-admin.js"></script>
+  <script src="js/analyse.js"></script>
   </body>
 </html>
