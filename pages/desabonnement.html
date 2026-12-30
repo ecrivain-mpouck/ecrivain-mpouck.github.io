@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Se désabonner — ÉCRIVAIN-MPOUCK</title>
+<link href="../css/style.css" rel="stylesheet" />
+<link href="../css/pages.css" rel="stylesheet" />
+<link rel="icon" type="image/png" href="../img/favicon.png" />
+</head>
+<body>
+<main class="wrap texte">
+<h1>Se désabonner</h1>
+<p id="msg" role="status">Vous ne souhaitez plus recevoir les nouveaux articles ?</p>
+<p><button class="btn" id="oui">Confirmer le désabonnement</button></p>
+<p><a href="../">Retour à l’accueil</a></p>
+</main>
+<script>
+const code = new URLSearchParams(location.search).get("code") || "";
+const msg = document.querySelector("#msg"), oui = document.querySelector("#oui");
+if (!/^[0-9a-f-]{36}$/i.test(code)) { msg.textContent = "Ce lien n’est pas valide."; oui.hidden = true; }
+oui.onclick = async () => {
+  oui.disabled = true; msg.textContent = "Un instant…";
+  try {
+    const r = await fetch("https://xofdganijxuroxfeefsw.supabase.co/rest/v1/rpc/desabonner", {
+      method: "POST",
+      headers: { apikey: "sb_publishable_2XRqp7wOPfjsSjyQgBcl9A_xsNrgvyh", "Content-Type": "application/json" },
+      body: JSON.stringify({ code })
+    });
+    if (!r.ok) throw r.status;
+    try { localStorage.removeItem("abonne"); } catch {}
+    msg.textContent = "C’est fait : vous ne recevrez plus nos messages."; oui.hidden = true;
+  } catch { msg.textContent = "Impossible pour le moment. Réessayez plus tard."; oui.disabled = false; }
+};
+</script>
+</body>
+</html>
