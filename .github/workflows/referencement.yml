@@ -1,0 +1,40 @@
+name: Notes et commentaires pour le référencement
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # toutes les 6 heures
+  workflow_dispatch:          # bouton « Run workflow » (après un masquage, par exemple)
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: referencement
+
+jobs:
+  copier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 outils/referencement.py
+      - run: python3 outils/verifier.py
+      - name: Enregistrer les changements
+        id: commit
+        run: |
+          if git diff --quiet -- articles; then
+            echo "Rien de nouveau."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add articles
+            git commit -m "Notes et commentaires mis à jour"
+            git push
+            echo "change=oui" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Demander la republication du site
+        if: steps.commit.outputs.change == 'oui'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
