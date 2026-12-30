@@ -32,6 +32,7 @@
 | `js/stats.js` | Vues, notes, commentaires, classements |
 | `js/lecteurs.js` | Abonnement à la lettre d’information |
 | `img/` | Images |
+| `documents/` | Fichiers à télécharger (PDF), proposés à la fin d’un article |
 | `sw.js` | Lecture hors ligne (cache) |
 | `sitemap.xml`, `llms.txt`, `robots.txt` | Référencement |
 | `Base/` | Script SQL de la base de données (Supabase) |
