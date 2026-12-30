@@ -30,16 +30,31 @@ gtag('config', 'G-933SHS0Y8R');
     <meta property="og:image" content="https://ecrivain-mpouck.github.io/img/habitudes.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "headline": "Le pouvoir des bonnes habitudes",
-        "datePublished": "2025-05-15",
-        "dateModified": "2026-12-26",
-        "author": { "@type": "Person", "name": "Mpouck Jho" },
-        "image": "https://ecrivain-mpouck.github.io/img/habitudes.jpg"
-      }
-    </script>
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Le pouvoir des bonnes habitudes",
+  "datePublished": "2025-05-15",
+  "dateModified": "2026-12-26",
+  "author": {
+    "@type": "Person",
+    "name": "Mpouck Jho"
+  },
+  "image": "https://ecrivain-mpouck.github.io/img/habitudes.jpg",
+  "commentCount": 1,
+  "comment": [
+    {
+      "@type": "Comment",
+      "author": {
+        "@type": "Person",
+        "name": "Marc Antoine"
+      },
+      "dateCreated": "2026-12-28T21:29:36.364333+00:00",
+      "text": "Merci pour vos conseils"
+    }
+  ]
+}
+</script>
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:wght@600;700&amp;family=Caveat:wght@600&amp;display=swap"
       rel="stylesheet"
@@ -199,7 +214,8 @@ gtag('config', 'G-933SHS0Y8R');
             .
           </li>
         </ul>
-        <div class="art-tags" aria-label="Étiquettes">
+        <!--ref:note--><p id="nb-notes">Note moyenne : 5,0/5 · 3 personnes ont noté cet article.</p><!--/ref:note-->
+<div class="art-tags" aria-label="Étiquettes">
           <a href="../pages/blog.html">Habitudes</a>
           <a href="../pages/blog.html">Motivation</a>
           <a href="../pages/blog.html">Bien-être</a>
@@ -230,8 +246,9 @@ gtag('config', 'G-933SHS0Y8R');
           <p id="msg" role="status"></p>
         </div>
         <h2 id="commentaires">Commentaires</h2>
-        <p>Aucun commentaire publié pour le moment. Soyez le premier à réagir.</p>
-        <form id="comment">
+        <p hidden>Aucun commentaire publié pour le moment. Soyez le premier à réagir.</p>
+        <!--ref:commentaires--><div id="comments"><article class="com"><div class="com-head"><span class="com-avatar" aria-hidden="true">M</span><div><b>Marc Antoine</b><time datetime="2026-12-28T21:29:36.364333+00:00">28 décembre 2026 à 22:29</time></div></div><p>Merci pour vos conseils</p></article></div><!--/ref:commentaires-->
+<form id="comment">
           <input required aria-label="Votre nom" placeholder="Votre nom" autocomplete="name" />
           <input
             type="email"
