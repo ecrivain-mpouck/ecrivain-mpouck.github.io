@@ -242,3 +242,4 @@ Toute nouvelle règle de design ou de structure est ajoutée ici dans la même v
 - Ne jamais inventer une adresse : vérifier chaque lien avant publication.
 - **Liens externes obligatoires** : tout article contient au moins 2 liens vers des sites faisant autorité (institutions, universités, organisations internationales, médias reconnus).
 - **Mots importants** : les mettre en valeur (`<strong>`) et les relier, à leur première occurrence, à une page d’un autre site fiable qui les définit ou traite du même thème.
+- **Changement de titre** : les compteurs sont rattachés au titre. Avant de publier un nouveau titre, exécuter `renommer_article` (`Base/16-renommer-article.sql`).
