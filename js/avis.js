@@ -1,1 +1,55 @@
-(()=>{const u=document.querySelector("#quote");if(!u)return;const c=document.querySelector("#who"),v=document.querySelector("#dots"),n=document.querySelector("#avis"),i=document.querySelector("#amsg");let r=[],a=0;const l=e=>{r.length&&(a=(e+r.length)%r.length,u.textContent=r[a].texte,c.textContent=r[a].nom,c.parentNode.querySelector(".av")?.remove(),window.avatar?.(c.closest("footer").querySelector(".av")||c.parentNode.insertBefore(Object.assign(document.createElement("span"),{className:"av"}),c),r[a].nom),v.querySelectorAll("button:not(.arrow)").forEach((t,s)=>{t.ariaCurrent=s===a}))},d=(e,t,s="",m="")=>{const o=document.createElement("button");return o.type="button",o.ariaLabel=e,o.className=s,o.textContent=m,o.onclick=t,o},h=()=>sb("avis?select=nom,texte&publie=eq.true&order=cree.desc&limit=8").then(e=>e.ok?e.json():Promise.reject(e.status)).then(e=>{const t=JSON.stringify(e);save("avis",e),t!==p&&f(e)}).catch(()=>{});let p="";const f=e=>{if(p=JSON.stringify(e),r=e,v.replaceChildren(),!r.length){u.textContent="Aucun avis publié pour le moment. Donnez le vôtre !",c.textContent="";return}v.append(d("Avis précédent",()=>l(a-1),"arrow","‹"),...r.map((t,s)=>d("Avis "+(s+1),()=>l(s))),d("Avis suivant",()=>l(a+1),"arrow","›")),l(Math.min(a,r.length-1))},y=d("Donner mon avis",()=>{n.style.display=n.style.display==="none"?"":"none"},"","Donner mon avis");y.style.cssText="display:block;margin:10px auto 0;color:var(--teal);text-decoration:underline;font-weight:600",n.style.display="none",n.before(y);let b=0;const x=u.closest("blockquote");x.ontouchstart=e=>{b=e.touches[0].clientX},x.ontouchend=e=>{const t=e.changedTouches[0].clientX-b;Math.abs(t)>40&&l(a+(t<0?1:-1))},n.onsubmit=async e=>{e.preventDefault();const t=n.nom.value.trim(),s=n.texte.value.trim(),m=n.querySelector(".btn");if(n.site_web.value){n.reset();return}if(!t||s.length<3){i.textContent="Indiquez votre nom et votre avis.";return}if(/(https?:\/\/|www\.)/i.test(s)){i.textContent="Les liens ne sont pas acceptés dans un avis.";return}m.disabled=!0,i.textContent="Envoi…";try{const o=await sb("avis",{nom:t,texte:s});if(!o.ok&&o.status!==409)throw o.status;n.reset(),i.textContent="Merci ! Votre avis sera publié après validation."}catch{i.textContent="Envoi impossible. Réessayez plus tard."}m.disabled=!1},addEventListener("DOMContentLoaded",()=>{const e=load("avis");Array.isArray(e)&&f(e),h()}),refreshers.push(h)})();
+(()=>{
+const zone=document.querySelector("#liste-avis");if(!zone)return;
+const max=Number(zone.dataset.max)||3,form=document.querySelector("#avis"),msg=document.querySelector("#amsg");
+const el=(t,c="",x="")=>{const e=document.createElement(t);e.className=c;e.textContent=x;return e};
+let affiche="";
+const duree=(Number(zone.dataset.defile)||0)*1000,cle=duree?"avis_defile":max>3?"avis_page":"avis";
+let minuteur,pause=false;
+function defiler(){
+  clearInterval(minuteur);
+  const cartes=[...zone.querySelectorAll(".card")];
+  zone.classList.toggle("defile",!!duree&&cartes.length>0);
+  if(!duree||!cartes.length)return;
+  let i=0,t=0;
+  const barre=el("div","barre"),trait=el("i");barre.append(trait);zone.append(barre);
+  cartes[0].classList.add("actif");barre.hidden=cartes.length<2;
+  if(cartes.length<2)return;
+  minuteur=setInterval(()=>{
+    if(pause||document.hidden)return;
+    t+=100;
+    if(t>=duree){t=0;cartes[i].classList.remove("actif");i=(i+1)%cartes.length;cartes[i].classList.add("actif")}
+    trait.style.width=t/duree*100+"%";
+  },100);
+}
+if(duree){
+  zone.onpointerdown=zone.onmouseenter=()=>pause=true;
+  zone.onmouseleave=()=>pause=false;
+  addEventListener("pointerup",()=>pause=false);
+  addEventListener("pointercancel",()=>pause=false);
+}
+function dessiner(liste){
+  affiche=JSON.stringify(liste);
+  if(!liste.length){zone.replaceChildren(el("p","","Aucun avis publié pour le moment. Donnez le vôtre !"));return}
+  zone.replaceChildren(...liste.slice(0,max).map(a=>{
+    const carte=el("blockquote","card"),pied=el("footer"),photo=el("span","av");
+    pied.append(photo,el("span","",a.nom));carte.append(el("p","",a.texte),pied);
+    window.avatar?.(photo,a.nom);return carte}));
+  defiler();
+}
+const actualiser=()=>sb("avis?select=nom,texte&publie=eq.true&order=cree.desc&limit="+max)
+  .then(r=>r.ok?r.json():Promise.reject(r.status))
+  .then(l=>{save(cle,l);JSON.stringify(l)!==affiche&&dessiner(l)}).catch(()=>{});
+if(form)form.onsubmit=async e=>{
+  e.preventDefault();
+  const nom=form.nom.value.trim(),texte=form.texte.value.trim(),bouton=form.querySelector(".btn");
+  if(form.site_web.value){form.reset();return}
+  if(!nom||texte.length<3){msg.textContent="Indiquez votre nom et votre avis.";return}
+  if(/(https?:\/\/|www\.)/i.test(texte)){msg.textContent="Les liens ne sont pas acceptés dans un avis.";return}
+  bouton.disabled=true;msg.textContent="Envoi…";
+  try{const r=await sb("avis",{nom,texte});if(!r.ok&&r.status!==409)throw r.status;form.reset();msg.textContent="Merci ! Votre avis sera publié après validation."}
+  catch{msg.textContent="Envoi impossible. Réessayez plus tard."}
+  bouton.disabled=false;
+};
+addEventListener("DOMContentLoaded",()=>{const l=load(cle);Array.isArray(l)&&dessiner(l);actualiser()});
+refreshers.push(actualiser);
+})();

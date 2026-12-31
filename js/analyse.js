@@ -41,16 +41,20 @@ function barres(points){
   const z=el("div"),g=el("div","","a-barres"),info=el("p","Touchez une barre pour voir le détail.","a-info");
   const max=Math.max(1,...points.map(p=>p.v));
   points.forEach(p=>{const b=bouton("",()=>{info.textContent=p.texte;[...g.children].forEach(x=>x.classList.toggle("actif",x===b))});
-    b.setAttribute("aria-label",p.texte);const i=el("i");i.style.height=p.v/max*100+"%";b.append(i);
+    b.setAttribute("aria-label",p.texte);if(p.v){const n=el("span",nombre(p.v));n.style.bottom=p.v/max*100+"%";b.append(n)}const i=el("i");i.style.height=p.v/max*100+"%";b.append(i);
     if(p.u!==undefined){const u=el("u");u.style.height=p.u/max*100+"%";b.append(u)}g.append(b)});
   const axe=el("div","","a-axe");axe.append(el("span",points[0]?.nom),el("span",points[points.length-1]?.nom));
-  z.append(el("small","Maximum : "+nombre(max)),g,axe,info);return z;
+  z.append(el("small","Maximum : "+nombre(max)),g,axe,info);
+  /* longue période : on fait défiler jusqu'à la dernière barre non vide */
+  requestAnimationFrame(()=>{const d=g.children[points.map(p=>p.v>0).lastIndexOf(true)];d&&(g.scrollLeft=d.offsetLeft+d.offsetWidth-g.clientWidth)});
+  return z;
 }
 
 /* ---------- période ---------- */
 function regler(){
   const t=aujourdhui(),p=$("#a-per").value;let a=t;
   if(p==="perso")return;
+  if(p[0]==="h"){$("#a-debut").value=$("#a-fin").value=iso(t);return}
   if(p==="semaine")a=plus(t,-((t.getUTCDay()+6)%7));
   else if(p==="mois")a=jour(iso(t).slice(0,8)+"01");
   else if(p==="annee")a=jour(iso(t).slice(0,5)+"01-01");
@@ -65,6 +69,7 @@ function decaler(sens){
 /* tous les points de la période, y compris ceux à zéro */
 function points(){
   const a=$("#a-debut").value,b=$("#a-fin").value,val=Object.fromEntries(D.serie.map(x=>[x.k,x])),cles=[];
+  if(D.grain==="tranche")return D.serie.map(x=>({nom:x.k,v:x.vues,u:x.visiteurs,texte:"À partir de "+x.k+" : "+x.vues+" vue(s), "+x.visiteurs+" visiteur(s)"}));
   if(D.grain==="heure")for(let h=0;h<24;h++)cles.push([String(h).padStart(2,"0"),h+" h"]);
   else if(D.grain==="jour")for(let x=jour(a);x<=jour(b);x=plus(x,1))cles.push([iso(x),fmt(iso(x),{day:"numeric",month:"short"})]);
   else for(let x=jour(a.slice(0,8)+"01");x<=jour(b);x.setUTCMonth(x.getUTCMonth()+1))cles.push([iso(x).slice(0,7),fmt(iso(x),{month:"short",year:"2-digit"})]);
@@ -75,12 +80,13 @@ function points(){
 function trafic(){
   const g=boite("Visites",chiffres([["Vues",D.periode.vues,D.avant.vues],["Visiteurs",D.periode.visiteurs,D.avant.visiteurs]]),
     el("small","Comparaison avec la période précédente de même durée. Vert : vues. Orange : visiteurs."),barres(points()));
+  const drapeau=c=>(c?.length===2&&/^[A-Z]+$/.test(c)?String.fromCodePoint(...[...c].map(l=>127397+l.charCodeAt()))+" ":"");
   const regions=new Intl.DisplayNames(["fr"],{type:"region"}),pays=c=>{try{return c?regions.of(c):"Inconnu"}catch{return c}};
   return[g,
     liste("Articles et pages",["Titre","Vues"],D.pages.filter(p=>p.vues).map(p=>({nom:titre(p.page),n:p.vues,avant:p.avant,action:()=>ouvrir(p.page)}))),
     liste("Référents",["Provenance","Vues"],D.referents.map(x=>({nom:x.nom==="direct"?"Accès direct":x.nom,n:x.n}))),
     ...(article||!D.recherches?[]:[liste("Recherches sur le site",["Terme","Recherches"],D.recherches)]),
-    liste("Pays",["Emplacement","Vues"],D.pays.map(x=>({nom:pays(x.nom),n:x.n}))),
+    liste("Pays",["Emplacement","Vues"],D.pays.map(x=>({nom:drapeau(x.nom)+pays(x.nom),n:x.n}))),
     liste("Clics",["Bouton ou lien","Clics"],D.clics.map(x=>({nom:x.nom,n:x.n})))];
 }
 function record(){return D.jours.reduce((m,x)=>x.n>(m?.n||0)?x:m,null)}
@@ -172,23 +178,33 @@ function lireArticles(){
 }
 
 /* ---------- chargement ---------- */
+/* les blocs du bas comptent en jours jusqu’à aujourd’hui (365 au plus) */
+function suivrePeriode(){
+  const n=Math.min(365,Math.max(1,Math.round((aujourdhui()-jour($("#a-debut").value))/864e5)+1));
+  $("#dash-note").textContent="Les blocs suivants couvrent "+(n>1?"les "+n+" derniers jours.":"la journée en cours ou les dernières 24 heures.");
+  if(Number($("#days").value)!==n){$("#days").value=n;load()}
+}
 function afficher(){
   if(!D)return;
   zone.replaceChildren(...(article?fiche():({trafic,tendances,abonnes})[onglet]()));
   $("#a-onglets").hidden=!!article;
+  $("#dash-haut").hidden=$("#dash-bas").hidden=!!article||onglet!=="trafic";
 }
 async function charger(){
   const moi=++numero;msg.textContent="Chargement…";
-  try{const r=await rpc("admin_analyse_detail",{p_debut:$("#a-debut").value,p_fin:$("#a-fin").value,p_page:article});
-    r.recherches=article?null:await rpc("admin_recherches",{p_debut:$("#a-debut").value,p_fin:$("#a-fin").value}).catch(()=>null);
+  suivrePeriode();
+  const h=$("#a-per").value[0]==="h"?Number($("#a-per").value.slice(1)):0;
+  try{const r=h?await rpc("admin_analyse_heures",{p_heures:h,p_page:article}):await rpc("admin_analyse_detail",{p_debut:$("#a-debut").value,p_fin:$("#a-fin").value,p_page:article});
+    if(!h)r.recherches=article?null:await rpc("admin_recherches",{p_debut:$("#a-debut").value,p_fin:$("#a-fin").value}).catch(()=>null);
     if(moi!==numero)return;D=r}
-  catch(e){if(moi!==numero)return;D=null;zone.replaceChildren();msg.textContent="Impossible de charger. Avez-vous exécuté Base/14-statistiques-detaillees.sql ? ("+e.message+")";return}
+  catch(e){if(moi!==numero)return;D=null;zone.replaceChildren();msg.textContent="Impossible de charger. Avez-vous exécuté Base/"+(h?"17a-heures-partie1 puis 17b-heures-partie2":"14-statistiques-detaillees")+".sql ? ("+e.message+")";return}
   msg.textContent="";afficher();
 }
 async function ouvrir(page){article=page;fenetre=0;limites={};zone.replaceChildren();await charger();$("#v-ana").scrollIntoView()}
 
-let pret=false;
-$("#a-onglet").addEventListener("click",()=>{if(!pret){pret=true;regler()}charger()});
+regler();
+document.addEventListener("admin-pret",charger,{once:true});
+$("#reload").addEventListener("click",charger);
 $("#a-per").onchange=()=>{regler();charger()};
 ["#a-debut","#a-fin"].forEach(i=>$(i).onchange=()=>{$("#a-per").value="perso";const a=$("#a-debut"),b=$("#a-fin");if(a.value&&b.value){a.value>b.value&&([a.value,b.value]=[b.value,a.value]);charger()}});
 $("#a-prec").onclick=()=>decaler(-1);$("#a-suiv").onclick=()=>decaler(1);
