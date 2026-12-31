@@ -1,0 +1,170 @@
+<!doctype html>
+
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+<!-- Google Analytics (la mesure reste coupée si le visiteur l’a désactivée) -->
+<script>
+try { if (localStorage.getItem('mesure') === 'non') window['ga-disable-G-933SHS0Y8R'] = true; } catch (e) {}
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-933SHS0Y8R');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-933SHS0Y8R"></script>
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title>Avis des lecteurs — ÉCRIVAIN-MPOUCK</title>
+    <link rel="canonical" href="https://ecrivain-mpouck.github.io/pages/avis.html" />
+    <meta name="description" content="Lisez les avis des lecteurs du blog ÉCRIVAIN-MPOUCK et donnez le vôtre." />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:wght@600;700&amp;family=Caveat:wght@600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+    <link href="../css/style.css" rel="stylesheet" />
+    <link href="../css/pages.css" rel="stylesheet" />
+      <link rel="icon" type="image/png" href="../img/favicon.png" />
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" />
+      <script src="../js/confort.js"></script>
+      <script src="../js/analytics.js"></script>
+  <meta property="og:image" content="https://ecrivain-mpouck.github.io/img/hero0.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://ecrivain-mpouck.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Avis des lecteurs", "item": "https://ecrivain-mpouck.github.io/pages/avis.html"}]}</script>
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Avis des lecteurs — ÉCRIVAIN-MPOUCK" />
+<meta property="og:description" content="Lisez les avis des lecteurs du blog ÉCRIVAIN-MPOUCK et donnez le vôtre." />
+<meta property="og:url" content="https://ecrivain-mpouck.github.io/pages/avis.html" />
+</head>
+  <body>
+    <header class="wrap">
+      <a class="logo" href="../">
+        <img width="192" height="192" alt="Logo ÉCRIVAIN-MPOUCK" class="mark" src="../img/logo-stylo.webp" />
+        <span>
+          ÉCRIVAIN-MPOUCK
+          <small>Des idées qui inspirent</small>
+        </span>
+      </a>
+      <nav id="nav">
+        <a class="" href="../">Accueil</a>
+        <a class="" href="../pages/blog.html">Blog</a>
+        <a class="" href="#">
+          Catégories
+          <i class="fa-solid fa-chevron-down"></i>
+        </a>
+        <a class="" href="#">
+          Pages
+          <i class="fa-solid fa-chevron-down"></i>
+        </a>
+        <a class="" href="contact.html">Contact</a>
+      </nav>
+      <button aria-label="Rechercher" id="find">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM20 20l-4-4" />
+        </svg>
+      </button>
+      <a class="btn" href="../#newsletter">S’abonner</a>
+      <button aria-expanded="false" aria-label="Menu" id="burger">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg>
+      </button>
+    </header>
+    <main class="wrap page page-avis">
+      <h1>L’avis des lecteurs</h1>
+      <p><a href="#avis">Donner mon avis ↓</a></p>
+      <div id="liste-avis" data-max="50"><p>Chargement des avis…</p></div>
+      <form id="avis">
+              <h3>Donnez votre avis</h3>
+              <input
+                name="nom"
+                maxlength="60"
+                required
+                placeholder="Votre nom"
+                aria-label="Votre nom"
+                autocomplete="name"
+              />
+              <textarea
+                name="texte"
+                rows="4"
+                minlength="3"
+                maxlength="500"
+                required
+                placeholder="Votre avis sur le blog"
+                aria-label="Votre avis"
+              ></textarea>
+              <input name="site_web" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <button class="btn">Envoyer mon avis</button>
+              <p id="amsg" role="status"></p>
+            </form>
+    </main>
+    <footer id="contact" class="wrap site">
+      <div class="cols">
+        <div>
+          <h2>ÉCRIVAIN-MPOUCK</h2>
+          <p>École, société, littérature : un regard panoramique, clair et accessible sur le monde.</p>
+          <div class="social">
+            <a aria-label="twitter" href="#"><i class="fa-brands fa-twitter"></i><span class="sr">Twitter</span></a>
+            <a aria-label="facebook-f" href="#"><i class="fa-brands fa-facebook-f"></i><span class="sr">Facebook</span></a>
+            <a aria-label="instagram" href="#"><i class="fa-brands fa-instagram"></i><span class="sr">Instagram</span></a>
+            <a aria-label="pinterest" href="#"><i class="fa-brands fa-pinterest"></i><span class="sr">Pinterest</span></a>
+            <a aria-label="linkedin-in" href="#"><i class="fa-brands fa-linkedin-in"></i><span class="sr">LinkedIn</span></a>
+          </div>
+        </div>
+        <div>
+          <h3>Liens rapides</h3>
+          <a href="../">Accueil</a>
+          <a href="a-propos.html">À propos</a>
+          <a href="../pages/blog.html">Blog</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <h3>Catégories</h3>
+          <a href="blog.html#cat=%C3%89ducation">Éducation</a>
+          <a href="blog.html#cat=Litt%C3%A9rature">Littérature</a>
+          <a href="blog.html#cat=Soci%C3%A9t%C3%A9">Société</a>
+          <a href="blog.html#cat=Style%20de%20vie">Style de vie</a>
+          <a href="blog.html#cat=Technologie">Technologie</a>
+        </div>
+        <div>
+          <h3>Assistance</h3>
+          <a href="contact.html">Nous contacter</a>
+          <a href="confidentialite.html">Confidentialité</a>
+          <a href="conditions.html">Conditions d’utilisation</a>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p>Une question ou une suggestion ?</p>
+          <a href="contact.html">Écrivez-nous →</a>
+        </div>
+      </div>
+      <div class="legal">
+        <span>© <span data-annee>2026</span> ÉCRIVAIN-MPOUCK. Tous droits réservés.</span>
+        <span><a href="confidentialite.html">Confidentialité</a> · <a href="conditions.html">Conditions d’utilisation</a></span>
+      </div>
+    </footer>
+    <script src="../js/images.js"></script>
+    <script src="../js/articles.js"></script>
+    <script src="../js/stats.js"></script>
+    <script src="../js/search.js"></script>
+    <script src="../js/menu.js"></script>
+    <script src="../js/track.js"></script>
+    <script src="../js/dialogue.js"></script>
+    <script src="../js/avis.js"></script>
+</body>
+</html>

@@ -27,11 +27,18 @@ gtag('config', 'G-933SHS0Y8R');
     <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" />
       <script src="../js/confort.js"></script>
       <script src="../js/analytics.js"></script>
-  </head>
+  <meta property="og:image" content="https://ecrivain-mpouck.github.io/img/hero0.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://ecrivain-mpouck.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Contacter l’auteur du blog", "item": "https://ecrivain-mpouck.github.io/pages/contact.html"}]}</script>
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Contacter l’auteur du blog — ÉCRIVAIN-MPOUCK" />
+<meta property="og:description" content="Contactez ÉCRIVAIN-MPOUCK : une question, une suggestion ou un avis sur un article." />
+<meta property="og:url" content="https://ecrivain-mpouck.github.io/pages/contact.html" />
+</head>
   <body>
     <header class="wrap">
       <a class="logo" href="../">
-        <img alt="Logo ÉCRIVAIN-MPOUCK" class="mark" src="../img/logo-stylo.webp" />
+        <img width="192" height="192" alt="Logo ÉCRIVAIN-MPOUCK" class="mark" src="../img/logo-stylo.webp" />
         <span>
           ÉCRIVAIN-MPOUCK
           <small>Des idées qui inspirent</small>
@@ -79,10 +86,15 @@ gtag('config', 'G-933SHS0Y8R');
       </button>
     </header>
     <main class="wrap contact">
-      <h1>Contactez-nous</h1>
-      <p>Une question, une suggestion ? Écrivez-nous avec ce formulaire.</p>
-      <p id="kmail" hidden>Ou par e-mail : <a href="#">e-mail</a></p>
-      <form id="contactform">
+      <div class="c-info">
+        <h1>Écrivez-nous</h1>
+        <p>Une question, une idée d’article ou une erreur à signaler ? Envoyez-nous un message avec ce formulaire.</p>
+        <p id="kmail" hidden>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>
+          <span>E-mail<br><a href="#">e-mail</a></span>
+        </p>
+      </div>
+      <form id="contactform" novalidate>
         <label>
           Votre nom
           <input name="nom" maxlength="60" required autocomplete="name" />
@@ -93,14 +105,14 @@ gtag('config', 'G-933SHS0Y8R');
         </label>
         <label>
           Sujet
-          <input name="sujet" maxlength="120" required />
+          <select name="sujet" aria-label="Sujet" data-perso required><option value="">Choisir…</option><option>Question sur un article</option><option>Idée d’article</option><option>Signaler une erreur</option><option>Collaboration</option><option>Autre</option></select>
         </label>
         <label>
           Message
-          <textarea name="texte" rows="6" minlength="3" maxlength="2000" required></textarea>
+          <textarea name="texte" rows="5" minlength="3" maxlength="2000" required></textarea>
         </label>
         <input name="site_web" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <button class="btn">Envoyer le message</button>
+        <button class="btn"><i aria-hidden="true">→</i>Envoyer le message</button>
         <small>Vos coordonnées servent uniquement à vous répondre.</small>
         <p id="kmsg" role="status"></p>
       </form>
@@ -109,7 +121,7 @@ gtag('config', 'G-933SHS0Y8R');
       <div class="cols">
         <div>
           <h2>ÉCRIVAIN-MPOUCK</h2>
-          <p>Le blog de Mpouck Jho : littérature, habitudes et société, pour réfléchir et s’inspirer.</p>
+          <p>École, société, littérature : un regard panoramique, clair et accessible sur le monde.</p>
           <div class="social">
             <a aria-label="twitter" href="#"><i class="fa-brands fa-twitter"></i><span class="sr">Twitter</span></a>
             <a aria-label="facebook-f" href="#"><i class="fa-brands fa-facebook-f"></i><span class="sr">Facebook</span></a>
@@ -127,8 +139,11 @@ gtag('config', 'G-933SHS0Y8R');
         </div>
         <div>
           <h3>Catégories</h3>
+          <a href="blog.html#cat=%C3%89ducation">Éducation</a>
           <a href="blog.html#cat=Litt%C3%A9rature">Littérature</a>
+          <a href="blog.html#cat=Soci%C3%A9t%C3%A9">Société</a>
           <a href="blog.html#cat=Style%20de%20vie">Style de vie</a>
+          <a href="blog.html#cat=Technologie">Technologie</a>
         </div>
         <div>
           <h3>Assistance</h3>
@@ -152,6 +167,7 @@ gtag('config', 'G-933SHS0Y8R');
     <script src="../js/search.js"></script>
     <script src="../js/menu.js"></script>
     <script src="../js/track.js"></script>
+    <script src="../js/dialogue.js"></script>
     <script src="../js/contact.js"></script>
 </body>
 </html>
