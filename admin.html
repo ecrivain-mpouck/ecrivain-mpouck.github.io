@@ -30,8 +30,7 @@
       <p id="msg" role="status"></p>
       <div id="app" hidden>
         <nav id="menu" aria-label="Rubriques">
-          <button type="button" data-vue="v-dash" aria-current="true">Tableau de bord</button>
-          <button type="button" id="a-onglet" data-vue="v-ana" aria-current="false">Analyse</button>
+          <button type="button" id="a-onglet" data-vue="v-ana" aria-current="true">Statistiques</button>
           <button type="button" data-vue="v-com" aria-current="false">Commentaires <span id="n-commentaires"></span></button>
           <button type="button" data-vue="v-avis" aria-current="false">Avis <span id="n-avis"></span></button>
           <button type="button" data-vue="v-msg" aria-current="false">Messages</button>
@@ -40,78 +39,52 @@
           <button type="button" data-vue="v-reg" aria-current="false">Réglages</button>
         </nav>
         <div id="contenu">
-        <div class="vue" id="v-dash">
-          <h1>Statistiques du site</h1>
-          <div class="bar">
-          <select id="days" aria-label="Période">
-            <option value="1">24 heures</option>
-            <option value="7" selected>7 jours</option>
-            <option value="30">30 jours</option>
-            <option value="365">1 an</option>
-          </select>
-          <button id="reload">Actualiser</button>
-          <button type="button" id="export">Exporter CSV</button>
-        </div>
-        <label class="check-row">
-          <input type="checkbox" id="compter" />
-          Compter aussi les visites de cet appareil
-        </label>
-        <p id="cmsg" role="status"></p>
-          <p id="dmsg" role="status"></p>
-          <div id="jour"></div>
-          <div id="cards"></div>
-          <div class="card"><h2>Référents</h2><div id="referents"></div></div>
-          <div class="grille2">
-          <section>
-            <h2>Évolution de l’audience <small><span class="l-pages">■</span> pages vues · <span class="l-visiteurs">■</span> visiteurs</small></h2>
-            <div id="courbe"></div>
-          </section>
-          <section>
-            <h2>Nouveaux et fidèles</h2>
-            <div id="fidelite"></div>
-          </section>
-          <section>
+        <div class="vue" id="v-ana">
+<h1>Statistiques</h1>
+<select id="a-per" aria-label="Période" data-menu hidden><option value="h1">Dernière heure</option><option value="h5">5 dernières heures</option><option value="h12">12 dernières heures</option><option value="7" selected>7 derniers jours</option><option value="30">30 derniers jours</option><option value="365">12 derniers mois</option><option value="1095">3 dernières années</option><option value="1">Aujourd’hui</option><option value="semaine">Cette semaine</option><option value="mois">Ce mois</option><option value="annee">Cette année</option><option value="perso">Personnalisé</option></select>
+<div id="a-periode">
+<button type="button" id="a-prec" aria-label="Période précédente">‹</button>
+<button type="button" id="a-choix" aria-expanded="false" aria-controls="a-liste"><b></b><small></small></button>
+<button type="button" id="a-suiv" aria-label="Période suivante">›</button>
+<div id="a-liste" hidden><div><button type="button" data-v="h1">Dernière heure</button><button type="button" data-v="h5">5 dernières heures</button><button type="button" data-v="h12">12 dernières heures</button></div><div><button type="button" data-v="7">7 derniers jours</button><button type="button" data-v="30">30 derniers jours</button><button type="button" data-v="365">12 derniers mois</button><button type="button" data-v="1095">3 dernières années</button></div><div><button type="button" data-v="1">Aujourd’hui</button><button type="button" data-v="semaine">Cette semaine</button><button type="button" data-v="mois">Ce mois</button><button type="button" data-v="annee">Cette année</button></div><div><button type="button" data-v="perso">Personnalisé</button></div></div>
+</div>
+<div class="bar" id="a-dates" hidden><input type="date" id="a-debut" aria-label="Début"><input type="date" id="a-fin" aria-label="Fin"></div>
+<div class="bar"><input type="hidden" id="days" value="7" /><button type="button" id="reload">Actualiser</button><button type="button" id="export">Exporter CSV</button></div>
+<div id="a-onglets"><button type="button" data-o="trafic" aria-current="true">Trafic</button><button type="button" data-o="tendances" aria-current="false">Tendances</button><button type="button" data-o="abonnes" aria-current="false">Abonnés</button></div>
+<p id="a-msg" role="status"></p>
+<div id="dash-haut"><p id="dmsg" role="status"></p><div id="jour"></div><div id="cards"></div></div>
+<div id="a-corps"></div>
+<div id="dash-bas">
+<p class="vide" id="dash-note"></p>
+<div class="grille2">
+<section>
             <h2>Heures de visite (Brazzaville)</h2>
             <div id="chaleur"></div>
           </section>
-          <section>
+<section>
+            <h2>Nouveaux et fidèles</h2>
+            <div id="fidelite"></div>
+          </section>
+<section>
             <h2>Satisfaction des lecteurs</h2>
             <div id="satisfaction"></div>
           </section>
-          <section>
-            <h2>Visiteurs par pays</h2>
-            <div id="pays"></div>
-          </section>
-          <section>
-            <h2>Pages les plus vues</h2>
-            <div id="top_pages"></div>
-          </section>
-          <section>
-            <h2>Boutons et liens les plus cliqués</h2>
-            <div id="top_clics"></div>
-          </section>
-          <section>
+<section>
             <h2>Communauté</h2>
             <div id="communaute"></div>
           </section>
-        <section>
+<section>
           <h2>Notes des articles</h2>
           <div id="notes"></div>
         </section>
-        <section>
+<section>
           <h2>Qui a noté l’article</h2>
           <div id="aimes"></div>
         </section>
-          </div>
-        </div>
-        <div class="vue" id="v-ana" hidden>
-<h1>Analyse</h1>
-<div id="a-onglets"><button type="button" data-o="trafic" aria-current="true">Trafic</button><button type="button" data-o="tendances" aria-current="false">Tendances</button><button type="button" data-o="abonnes" aria-current="false">Abonnés</button></div>
-<select id="a-per" aria-label="Période"><option value="1">Aujourd’hui</option><option value="semaine">Cette semaine</option><option value="mois">Ce mois</option><option value="annee">Cette année</option><option value="7" selected>7 derniers jours</option><option value="30">30 derniers jours</option><option value="365">12 derniers mois</option><option value="1095">3 dernières années</option><option value="perso">Personnalisé</option></select>
-<div class="bar"><input type="date" id="a-debut" aria-label="Début"><input type="date" id="a-fin" aria-label="Fin"></div>
-<div class="bar"><button type="button" id="a-prec">‹ Précédent</button><button type="button" id="a-suiv">Suivant ›</button></div>
-<p id="a-msg" role="status"></p>
-<div id="a-corps"></div>
+</div>
+<label class="check-row"><input type="checkbox" id="compter" /> Compter aussi les visites de cet appareil</label>
+<p id="cmsg" role="status"></p>
+</div>
 </div>
         <div class="vue" id="v-reg" hidden>
         <section>
@@ -181,12 +154,14 @@
       </div>
     </main>
     <script src="js/articles.js"></script>
-    <script src="js/dashboard.js"></script>
+    <script src="js/dialogue.js"></script>
+<script src="js/dashboard.js"></script>
     <script src="js/admin.js"></script>
     <script src="js/plus.js"></script>
     <script src="js/alarme.js"></script>
     <script src="js/choix.js"></script>
   <script src="js/reglages-admin.js"></script>
   <script src="js/analyse.js"></script>
+    <script src="js/periode.js"></script>
   </body>
 </html>

@@ -1,7 +1,9 @@
 <!doctype html>
+
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
+    <base href="/" />
 <!-- Google Analytics (la mesure reste coupée si le visiteur l’a désactivée) -->
 <script>
 try { if (localStorage.getItem('mesure') === 'non') window['ga-disable-G-933SHS0Y8R'] = true; } catch (e) {}
@@ -11,22 +13,136 @@ gtag('js', new Date());
 gtag('config', 'G-933SHS0Y8R');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-933SHS0Y8R"></script>
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title>Page introuvable — ÉCRIVAIN-MPOUCK</title>
     <meta name="robots" content="noindex" />
-    <title>Page introuvable | ÉCRIVAIN-MPOUCK</title>
-    <link rel="icon" type="image/png" href="/img/favicon.png" />
-    <link rel="stylesheet" href="/css/style.css" />
-    <script src="/js/confort.js"></script>
-    <style>main{max-width:520px;margin:0 auto;padding:60px 20px;text-align:center}main b{display:block;font-size:88px;color:#12877d}main a{display:inline-block;margin:8px;padding:12px 22px;border-radius:8px;background:#12877d;color:#fff;text-decoration:none}</style>
-      <script src="/js/analytics.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:wght@600;700&amp;family=Caveat:wght@600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/pages.css" rel="stylesheet" />
+      <link rel="icon" type="image/png" href="img/favicon.png" />
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+      <script src="js/confort.js"></script>
+      <script src="js/analytics.js"></script>
+  <style>
+.err{margin-top:8px;margin-bottom:32px;padding:16px 20px 36px;border-radius:0;background:radial-gradient(circle at 50% 30%,#0f3b2a,#041610 80%);color:#c5d6ca;text-align:center}
+.err>svg{display:block;width:100%;max-width:560px;margin:0 auto}
+.err text{font:800 190px Inter,Arial,sans-serif;fill:#fff}
+.err h1{color:#fff;font-size:clamp(24px,6vw,34px);line-height:1.25;margin:0 0 8px}
+.err p{max-width:34em;margin:0 auto}
+.err .btn{display:inline-block;margin:20px 6px 0;text-decoration:none}
+</style>
   </head>
   <body>
-    <main>
-      <img src="/img/logo-stylo.webp" alt="Logo ÉCRIVAIN-MPOUCK" width="80" height="80" />
-      <b>404</b>
-      <h1>Cette page est introuvable</h1>
-      <p>Le stylo a sauté une ligne : l’adresse est peut-être erronée ou la page a été déplacée.</p>
-      <a href="/">Retour à l’accueil</a> <a href="/pages/blog.html">Voir le blog</a>
+    <header class="wrap">
+      <a class="logo" href="/">
+        <img width="192" height="192" alt="Logo ÉCRIVAIN-MPOUCK" class="mark" src="img/logo-stylo.webp" />
+        <span>
+          ÉCRIVAIN-MPOUCK
+          <small>Des idées qui inspirent</small>
+        </span>
+      </a>
+      <nav id="nav">
+        <a class="" href="/">Accueil</a>
+        <a class="" href="pages/blog.html">Blog</a>
+        <a class="" href="#">
+          Catégories
+          <i class="fa-solid fa-chevron-down"></i>
+        </a>
+        <a class="" href="#">
+          Pages
+          <i class="fa-solid fa-chevron-down"></i>
+        </a>
+        <a class="" href="pages/contact.html">Contact</a>
+      </nav>
+      <button aria-label="Rechercher" id="find">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM20 20l-4-4" />
+        </svg>
+      </button>
+      <a class="btn" href="/#newsletter">S’abonner</a>
+      <button aria-expanded="false" aria-label="Menu" id="burger">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg>
+      </button>
+    </header>
+    <main class="wrap err">
+<svg viewBox="0 0 400 300" role="img" aria-label="Erreur 404 : le chiffre est à moitié caché par des feuillages"><defs><g id="f"><path d="M0 0C10-17 33-20 52 0C33 20 10 17 0 0Z"/><path d="M2 0H44M16 0L25-8M16 0L25 8M29 0L37-6M29 0L37 6" fill="none" stroke="#06231a" stroke-width=".9" opacity=".55"/></g></defs><use href="#f" fill="#0f3d2a" opacity="0.00" transform="translate(6 -10) rotate(-7) scale(1.04)"/><use href="#f" fill="#0f3d2a" opacity="0.00" transform="translate(10 -8) rotate(68) scale(0.81)"/><use href="#f" fill="#0f3d2a" opacity="0.00" transform="translate(-4 -4) rotate(125) scale(1.18)"/><use href="#f" fill="#0f3d2a" opacity="0.00" transform="translate(5 -1) rotate(220) scale(0.80)"/><use href="#f" fill="#0f3d2a" opacity="0.00" transform="translate(12 -11) rotate(277) scale(1.19)"/><use href="#f" fill="#0f3d2a" opacity="0.22" transform="translate(81 16) rotate(4) scale(0.82)"/><use href="#f" fill="#0f3d2a" opacity="0.14" transform="translate(77 13) rotate(50) scale(0.80)"/><use href="#f" fill="#124a31" opacity="0.17" transform="translate(80 13) rotate(142) scale(1.15)"/><use href="#f" fill="#0f3d2a" opacity="0.06" transform="translate(77 8) rotate(230) scale(0.86)"/><use href="#f" fill="#124a31" opacity="0.17" transform="translate(81 13) rotate(299) scale(1.20)"/><use href="#f" fill="#124a31" opacity="0.16" transform="translate(151 -11) rotate(22) scale(0.94)"/><use href="#f" fill="#124a31" opacity="0.30" transform="translate(142 -2) rotate(76) scale(1.15)"/><use href="#f" fill="#0f3d2a" opacity="0.20" transform="translate(147 -8) rotate(159) scale(1.02)"/><use href="#f" fill="#0f3d2a" opacity="0.45" transform="translate(156 3) rotate(224) scale(1.00)"/><use href="#f" fill="#124a31" opacity="0.21" transform="translate(155 -9) rotate(297) scale(1.06)"/><use href="#f" fill="#0f3d2a" opacity="0.41" transform="translate(208 -3) rotate(-17) scale(1.00)"/><use href="#f" fill="#124a31" opacity="0.49" transform="translate(205 1) rotate(84) scale(0.91)"/><use href="#f" fill="#0c3323" opacity="0.73" transform="translate(203 13) rotate(141) scale(0.81)"/><use href="#f" fill="#0c3323" opacity="0.45" transform="translate(201 -1) rotate(219) scale(0.98)"/><use href="#f" fill="#0f3d2a" opacity="0.53" transform="translate(204 3) rotate(311) scale(1.21)"/><use href="#f" fill="#124a31" opacity="0.08" transform="translate(268 -11) rotate(-16) scale(1.18)"/><use href="#f" fill="#0f3d2a" opacity="0.27" transform="translate(256 -4) rotate(75) scale(0.95)"/><use href="#f" fill="#0f3d2a" opacity="0.25" transform="translate(269 -2) rotate(153) scale(1.08)"/><use href="#f" fill="#0c3323" opacity="0.38" transform="translate(265 4) rotate(225) scale(1.24)"/><use href="#f" fill="#0f3d2a" opacity="0.24" transform="translate(263 -4) rotate(295) scale(0.82)"/><use href="#f" fill="#0c3323" opacity="0.12" transform="translate(337 20) rotate(-20) scale(1.07)"/><use href="#f" fill="#0f3d2a" opacity="0.18" transform="translate(331 20) rotate(48) scale(0.95)"/><use href="#f" fill="#124a31" opacity="0.11" transform="translate(340 21) rotate(136) scale(0.89)"/><use href="#f" fill="#124a31" opacity="0.14" transform="translate(337 21) rotate(240) scale(1.01)"/><use href="#f" fill="#124a31" opacity="0.12" transform="translate(337 20) rotate(280) scale(0.82)"/><use href="#f" fill="#0c3323" opacity="0.16" transform="translate(9 74) rotate(-7) scale(1.24)"/><use href="#f" fill="#0f3d2a" opacity="0.14" transform="translate(10 70) rotate(96) scale(1.03)"/><use href="#f" fill="#0f3d2a" opacity="0.23" transform="translate(13 75) rotate(127) scale(0.95)"/><use href="#f" fill="#0f3d2a" opacity="0.27" transform="translate(10 84) rotate(202) scale(0.93)"/><use href="#f" fill="#0c3323" opacity="0.35" transform="translate(15 85) rotate(274) scale(1.14)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(87 86) rotate(-15) scale(1.00)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(86 79) rotate(96) scale(1.23)"/><use href="#f" fill="#124a31" opacity="0.95" transform="translate(70 73) rotate(136) scale(1.00)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(80 88) rotate(215) scale(1.19)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(75 83) rotate(269) scale(1.18)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(157 75) rotate(-8) scale(1.16)"/><use href="#f" fill="#0f3d2a" opacity="1.00" transform="translate(155 79) rotate(83) scale(1.24)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(166 73) rotate(142) scale(1.06)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(151 87) rotate(224) scale(1.26)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(151 82) rotate(303) scale(0.78)"/><use href="#f" fill="#0f3d2a" opacity="1.00" transform="translate(228 72) rotate(16) scale(1.20)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(211 68) rotate(85) scale(1.02)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(216 71) rotate(165) scale(0.83)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(227 76) rotate(217) scale(1.17)"/><use href="#f" fill="#0f3d2a" opacity="1.00" transform="translate(213 67) rotate(307) scale(1.02)"/><use href="#f" fill="#0f3d2a" opacity="1.00" transform="translate(280 75) rotate(-19) scale(1.08)"/><use href="#f" fill="#0f3d2a" opacity="1.00" transform="translate(283 82) rotate(86) scale(1.04)"/><use href="#f" fill="#0f3d2a" opacity="1.00" transform="translate(293 74) rotate(121) scale(0.86)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(286 83) rotate(237) scale(1.15)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(283 90) rotate(273) scale(1.07)"/><use href="#f" fill="#124a31" opacity="0.82" transform="translate(348 81) rotate(19) scale(1.12)"/><use href="#f" fill="#124a31" opacity="0.70" transform="translate(356 80) rotate(69) scale(0.87)"/><use href="#f" fill="#0f3d2a" opacity="0.81" transform="translate(341 72) rotate(131) scale(0.81)"/><use href="#f" fill="#0c3323" opacity="0.76" transform="translate(343 70) rotate(230) scale(0.83)"/><use href="#f" fill="#124a31" opacity="0.67" transform="translate(351 71) rotate(270) scale(0.90)"/><use href="#f" fill="#0f3d2a" opacity="0.35" transform="translate(-3 150) rotate(17) scale(1.26)"/><use href="#f" fill="#124a31" opacity="0.42" transform="translate(2 159) rotate(68) scale(0.97)"/><use href="#f" fill="#124a31" opacity="0.34" transform="translate(-4 154) rotate(147) scale(0.78)"/><use href="#f" fill="#0f3d2a" opacity="0.43" transform="translate(2 148) rotate(206) scale(1.03)"/><use href="#f" fill="#0f3d2a" opacity="0.27" transform="translate(-8 158) rotate(307) scale(0.88)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(74 113) rotate(-4) scale(0.83)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(74 113) rotate(93) scale(0.84)"/><use href="#f" fill="#0f3d2a" opacity="1.00" transform="translate(69 114) rotate(159) scale(0.91)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(67 110) rotate(223) scale(1.23)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(61 124) rotate(306) scale(0.80)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(125 159) rotate(-23) scale(1.08)"/><use href="#f" fill="#0f3d2a" opacity="1.00" transform="translate(122 145) rotate(50) scale(0.85)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(134 154) rotate(129) scale(1.03)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(126 146) rotate(192) scale(0.94)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(118 143) rotate(312) scale(1.02)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(206 155) rotate(-0) scale(0.98)"/><use href="#f" fill="#0f3d2a" opacity="1.00" transform="translate(221 146) rotate(58) scale(0.88)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(219 153) rotate(139) scale(1.08)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(222 156) rotate(222) scale(0.78)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(212 142) rotate(282) scale(1.10)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(284 122) rotate(-17) scale(1.00)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(280 124) rotate(96) scale(0.93)"/><use href="#f" fill="#0f3d2a" opacity="1.00" transform="translate(284 135) rotate(137) scale(0.92)"/><use href="#f" fill="#0f3d2a" opacity="1.00" transform="translate(286 119) rotate(224) scale(0.91)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(289 117) rotate(267) scale(0.90)"/><use href="#f" fill="#0f3d2a" opacity="1.00" transform="translate(350 133) rotate(23) scale(0.81)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(356 134) rotate(66) scale(1.21)"/><use href="#f" fill="#0f3d2a" opacity="1.00" transform="translate(357 130) rotate(150) scale(0.91)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(345 136) rotate(222) scale(1.21)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(357 130) rotate(301) scale(1.22)"/><use href="#f" fill="#0c3323" opacity="0.60" transform="translate(29 208) rotate(9) scale(1.21)"/><use href="#f" fill="#0f3d2a" opacity="0.62" transform="translate(26 200) rotate(79) scale(0.79)"/><use href="#f" fill="#0c3323" opacity="0.50" transform="translate(21 206) rotate(120) scale(0.80)"/><use href="#f" fill="#0c3323" opacity="0.58" transform="translate(27 207) rotate(231) scale(0.77)"/><use href="#f" fill="#0c3323" opacity="0.58" transform="translate(31 214) rotate(289) scale(0.82)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(80 183) rotate(-15) scale(1.13)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(90 186) rotate(51) scale(1.19)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(84 179) rotate(129) scale(1.08)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(81 183) rotate(206) scale(1.14)"/><use href="#f" fill="#0f3d2a" opacity="1.00" transform="translate(81 187) rotate(312) scale(1.01)"/><use href="#f" fill="#0f3d2a" opacity="1.00" transform="translate(150 203) rotate(-2) scale(1.00)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(163 203) rotate(51) scale(0.92)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(145 202) rotate(167) scale(1.18)"/><use href="#f" fill="#0f3d2a" opacity="1.00" transform="translate(163 200) rotate(238) scale(1.22)"/><use href="#f" fill="#0f3d2a" opacity="1.00" transform="translate(155 196) rotate(311) scale(1.03)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(214 194) rotate(-0) scale(0.95)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(216 195) rotate(81) scale(1.24)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(215 194) rotate(135) scale(0.94)"/><use href="#f" fill="#0f3d2a" opacity="1.00" transform="translate(209 205) rotate(197) scale(1.19)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(222 208) rotate(282) scale(0.91)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(270 217) rotate(18) scale(1.14)"/><use href="#f" fill="#0f3d2a" opacity="1.00" transform="translate(270 215) rotate(94) scale(0.91)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(286 208) rotate(158) scale(0.93)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(285 215) rotate(237) scale(1.08)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(278 213) rotate(300) scale(0.79)"/><use href="#f" fill="#0f3d2a" opacity="0.92" transform="translate(361 183) rotate(3) scale(1.22)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(354 180) rotate(84) scale(0.92)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(350 186) rotate(147) scale(0.92)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(348 186) rotate(216) scale(0.81)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(356 182) rotate(301) scale(0.93)"/><use href="#f" fill="#124a31" opacity="0.00" transform="translate(-12 244) rotate(-13) scale(0.82)"/><use href="#f" fill="#124a31" opacity="0.00" transform="translate(1 242) rotate(91) scale(0.78)"/><use href="#f" fill="#0f3d2a" opacity="0.00" transform="translate(-6 247) rotate(136) scale(0.96)"/><use href="#f" fill="#0c3323" opacity="0.00" transform="translate(-4 248) rotate(225) scale(0.95)"/><use href="#f" fill="#0f3d2a" opacity="0.00" transform="translate(-2 253) rotate(277) scale(0.88)"/><use href="#f" fill="#0f3d2a" opacity="0.52" transform="translate(72 260) rotate(23) scale(1.17)"/><use href="#f" fill="#0c3323" opacity="0.34" transform="translate(65 267) rotate(71) scale(1.21)"/><use href="#f" fill="#0c3323" opacity="0.59" transform="translate(73 256) rotate(165) scale(1.23)"/><use href="#f" fill="#0f3d2a" opacity="0.41" transform="translate(80 272) rotate(196) scale(0.89)"/><use href="#f" fill="#0c3323" opacity="0.29" transform="translate(67 272) rotate(304) scale(0.82)"/><use href="#f" fill="#0f3d2a" opacity="1.00" transform="translate(151 268) rotate(14) scale(0.79)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(153 259) rotate(95) scale(1.12)"/><use href="#f" fill="#0f3d2a" opacity="0.94" transform="translate(147 270) rotate(125) scale(1.12)"/><use href="#f" fill="#0c3323" opacity="0.83" transform="translate(148 276) rotate(204) scale(0.86)"/><use href="#f" fill="#124a31" opacity="0.96" transform="translate(143 268) rotate(277) scale(1.26)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(219 267) rotate(23) scale(0.89)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(222 264) rotate(91) scale(0.87)"/><use href="#f" fill="#0f3d2a" opacity="1.00" transform="translate(218 267) rotate(165) scale(1.10)"/><use href="#f" fill="#124a31" opacity="0.96" transform="translate(220 275) rotate(209) scale(1.13)"/><use href="#f" fill="#0f3d2a" opacity="0.93" transform="translate(214 277) rotate(288) scale(1.14)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(287 242) rotate(-12) scale(1.00)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(275 249) rotate(92) scale(1.07)"/><use href="#f" fill="#124a31" opacity="1.00" transform="translate(280 250) rotate(126) scale(1.24)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(274 239) rotate(212) scale(1.07)"/><use href="#f" fill="#0c3323" opacity="1.00" transform="translate(274 245) rotate(307) scale(1.21)"/><use href="#f" fill="#124a31" opacity="0.84" transform="translate(329 237) rotate(1) scale(1.09)"/><use href="#f" fill="#124a31" opacity="0.75" transform="translate(326 246) rotate(66) scale(0.96)"/><use href="#f" fill="#124a31" opacity="0.80" transform="translate(333 236) rotate(123) scale(0.81)"/><use href="#f" fill="#124a31" opacity="0.68" transform="translate(343 236) rotate(201) scale(1.25)"/><use href="#f" fill="#0c3323" opacity="0.69" transform="translate(339 239) rotate(267) scale(1.17)"/>
+<text x="200" y="215" text-anchor="middle" textLength="330" lengthAdjust="spacingAndGlyphs">404</text><use href="#f" fill="#17603c" opacity="0.38" transform="translate(28 230) rotate(-15) scale(1.28)"/><use href="#f" fill="#3da362" opacity="0.41" transform="translate(32 232) rotate(47) scale(1.13)"/><use href="#f" fill="#17603c" opacity="0.33" transform="translate(20 224) rotate(141) scale(0.84)"/><use href="#f" fill="#17603c" opacity="0.38" transform="translate(23 224) rotate(173) scale(1.12)"/><use href="#f" fill="#17603c" opacity="0.44" transform="translate(36 234) rotate(251) scale(0.94)"/><use href="#f" fill="#1f7a4a" opacity="0.51" transform="translate(36 228) rotate(305) scale(1.18)"/><use href="#f" fill="#3da362" opacity="0.86" transform="translate(83 245) rotate(23) scale(0.73)"/><use href="#f" fill="#3da362" opacity="0.81" transform="translate(97 257) rotate(54) scale(0.85)"/><use href="#f" fill="#2c8f55" opacity="0.74" transform="translate(86 255) rotate(160) scale(0.83)"/><use href="#f" fill="#1f7a4a" opacity="0.94" transform="translate(94 247) rotate(209) scale(0.68)"/><use href="#f" fill="#1f7a4a" opacity="0.91" transform="translate(92 248) rotate(283) scale(0.62)"/><use href="#f" fill="#1f7a4a" opacity="1.00" transform="translate(172 263) rotate(-4) scale(0.54)"/><use href="#f" fill="#3da362" opacity="1.00" transform="translate(181 258) rotate(40) scale(0.52)"/><use href="#f" fill="#3da362" opacity="1.00" transform="translate(181 270) rotate(102) scale(0.54)"/><use href="#f" fill="#1f7a4a" opacity="1.00" transform="translate(174 265) rotate(197) scale(0.73)"/><use href="#f" fill="#17603c" opacity="1.00" transform="translate(177 258) rotate(228) scale(0.58)"/><use href="#f" fill="#2c8f55" opacity="1.00" transform="translate(176 257) rotate(287) scale(0.57)"/><use href="#f" fill="#17603c" opacity="1.00" transform="translate(258 259) rotate(-22) scale(0.67)"/><use href="#f" fill="#3da362" opacity="1.00" transform="translate(271 252) rotate(87) scale(0.68)"/><use href="#f" fill="#3da362" opacity="1.00" transform="translate(271 245) rotate(160) scale(0.78)"/><use href="#f" fill="#2c8f55" opacity="1.00" transform="translate(269 244) rotate(197) scale(0.71)"/><use href="#f" fill="#2c8f55" opacity="1.00" transform="translate(264 258) rotate(267) scale(0.67)"/><use href="#f" fill="#1f7a4a" opacity="0.61" transform="translate(364 218) rotate(22) scale(1.26)"/><use href="#f" fill="#17603c" opacity="0.49" transform="translate(367 226) rotate(28) scale(1.03)"/><use href="#f" fill="#2c8f55" opacity="0.69" transform="translate(359 217) rotate(108) scale(0.98)"/><use href="#f" fill="#17603c" opacity="0.42" transform="translate(371 228) rotate(148) scale(1.06)"/><use href="#f" fill="#3da362" opacity="0.74" transform="translate(357 214) rotate(205) scale(1.11)"/><use href="#f" fill="#1f7a4a" opacity="0.67" transform="translate(358 220) rotate(264) scale(1.14)"/><use href="#f" fill="#17603c" opacity="0.54" transform="translate(368 220) rotate(333) scale(0.99)"/><use href="#f" fill="#3da362" opacity="0.31" transform="translate(11 88) rotate(19) scale(0.83)"/><use href="#f" fill="#2c8f55" opacity="0.41" transform="translate(10 103) rotate(83) scale(0.92)"/><use href="#f" fill="#2c8f55" opacity="0.34" transform="translate(10 94) rotate(177) scale(0.90)"/><use href="#f" fill="#3da362" opacity="0.41" transform="translate(11 102) rotate(289) scale(0.71)"/><use href="#f" fill="#3da362" opacity="0.26" transform="translate(397 97) rotate(-18) scale(0.54)"/><use href="#f" fill="#2c8f55" opacity="0.50" transform="translate(385 106) rotate(90) scale(0.65)"/><use href="#f" fill="#3da362" opacity="0.39" transform="translate(389 98) rotate(158) scale(0.58)"/><use href="#f" fill="#2c8f55" opacity="0.41" transform="translate(392 109) rotate(255) scale(0.85)"/><use href="#f" fill="#3da362" opacity="0.56" transform="translate(324 260) rotate(-9) scale(1.00)"/><use href="#f" fill="#2c8f55" opacity="0.49" transform="translate(311 272) rotate(92) scale(0.91)"/><use href="#f" fill="#2c8f55" opacity="0.44" transform="translate(320 270) rotate(143) scale(0.71)"/><use href="#f" fill="#2c8f55" opacity="0.44" transform="translate(310 276) rotate(209) scale(0.69)"/><use href="#f" fill="#1f7a4a" opacity="0.48" transform="translate(313 272) rotate(265) scale(0.99)"/>
+<g transform="translate(236 222) rotate(14)"><path d="M0 0H30L40 10V50H0Z" fill="#f4f7f2"/><path d="M30 0V10H40Z" fill="#b9c7bb"/><path d="M7 18H32M7 26H32M7 34H24" stroke="#7d9484" stroke-width="2"/></g><use href="#f" fill="#2c8f55" opacity="1.00" transform="translate(226 272) rotate(-32) scale(0.90)"/></svg>
+      <h1>Cette page s’est égarée dans la forêt</h1>
+      <p>L’adresse est peut-être mal écrite, ou la page a changé de place.</p>
+      <a class="btn" href="/">Retour à l’accueil</a> <a class="btn" href="pages/recherche.html">Rechercher un article</a>
     </main>
-  </body>
+    <footer id="contact" class="wrap site">
+      <div class="cols">
+        <div>
+          <h2>ÉCRIVAIN-MPOUCK</h2>
+          <p>École, société, littérature : un regard panoramique, clair et accessible sur le monde.</p>
+          <div class="social">
+            <a aria-label="twitter" href="#"><i class="fa-brands fa-twitter"></i><span class="sr">Twitter</span></a>
+            <a aria-label="facebook-f" href="#"><i class="fa-brands fa-facebook-f"></i><span class="sr">Facebook</span></a>
+            <a aria-label="instagram" href="#"><i class="fa-brands fa-instagram"></i><span class="sr">Instagram</span></a>
+            <a aria-label="pinterest" href="#"><i class="fa-brands fa-pinterest"></i><span class="sr">Pinterest</span></a>
+            <a aria-label="linkedin-in" href="#"><i class="fa-brands fa-linkedin-in"></i><span class="sr">LinkedIn</span></a>
+          </div>
+        </div>
+        <div>
+          <h3>Liens rapides</h3>
+          <a href="/">Accueil</a>
+          <a href="pages/a-propos.html">À propos</a>
+          <a href="pages/blog.html">Blog</a>
+          <a href="pages/contact.html">Contact</a>
+        </div>
+        <div>
+          <h3>Catégories</h3>
+          <a href="pages/blog.html#cat=%C3%89ducation">Éducation</a>
+          <a href="pages/blog.html#cat=Litt%C3%A9rature">Littérature</a>
+          <a href="pages/blog.html#cat=Soci%C3%A9t%C3%A9">Société</a>
+          <a href="pages/blog.html#cat=Style%20de%20vie">Style de vie</a>
+          <a href="pages/blog.html#cat=Technologie">Technologie</a>
+        </div>
+        <div>
+          <h3>Assistance</h3>
+          <a href="pages/contact.html">Nous contacter</a>
+          <a href="pages/confidentialite.html">Confidentialité</a>
+          <a href="pages/conditions.html">Conditions d’utilisation</a>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p>Une question ou une suggestion ?</p>
+          <a href="pages/contact.html">Écrivez-nous →</a>
+        </div>
+      </div>
+      <div class="legal">
+        <span>© <span data-annee>2026</span> ÉCRIVAIN-MPOUCK. Tous droits réservés.</span>
+        <span><a href="pages/confidentialite.html">Confidentialité</a> · <a href="pages/conditions.html">Conditions d’utilisation</a></span>
+      </div>
+    </footer>
+    <script src="js/articles.js"></script>
+    <script src="js/stats.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/track.js"></script>
+</body>
 </html>

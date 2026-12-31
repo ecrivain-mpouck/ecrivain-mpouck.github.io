@@ -1,7 +1,15 @@
 # Guide du projet ÉCRIVAIN-MPOUCK
 
 À lire **avant toute modification**, que l’on soit une personne ou un assistant IA.
-État décrit : 28 décembre 2026 (version v43).
+État décrit : 31 décembre 2026 (archive v118).
+
+**Avis** : l’accueil affiche les 3 derniers ; la saisie se fait sur `pages/avis.html`.
+
+**Nouvel article** : ajouter son fil d’Ariane (`BreadcrumbList`) et sa date `<lastmod>` dans `sitemap.xml`.
+
+**Administration** : une seule rubrique « Statistiques » (ancien tableau de bord et Analyse réunis), choix de la période en haut.
+
+**Avant de livrer** : vérifier chaque script modifié avec `node --check js/fichier.js`. Les graphiques doivent toujours afficher leurs valeurs ; s’ils sont longs, ils défilent horizontalement.
 
 ---
 
@@ -15,6 +23,7 @@
 6. **Aucun chiffre inventé** (vues, notes, commentaires, études).
 7. **On teste sur téléphone et sur grand écran** avant de mettre en ligne.
 8. **Aucun mot de passe ni clé secrète** dans les fichiers : le site est public, ce guide aussi.
+9. **Le menu « Catégories » contient toutes les catégories qui ont au moins un article.** Le pied de page affiche 5 catégories vedettes, fixes : Éducation, Littérature, Société, Style de vie, Technologie. Pas de liste « Tous les articles » dans le pied de page.
 
 ## 2. Structure du projet
 
@@ -67,6 +76,7 @@ Les noms de dossiers et de fichiers existants ne changent pas : des liens en dé
 - En-tête : logo, « ÉCRIVAIN-MPOUCK », slogan « Des idées qui inspirent », menu (Accueil, Blog, Catégories, Pages, Contact), recherche, « S’abonner ».
 - Pied de page : présentation, Liens rapides, Catégories, Assistance, Contact, droits réservés.
 - Une modification de l’en-tête ou du pied de page se répète sur **toutes** les pages.
+- Les listes de catégories sont écrites à la main. Menu : `js/menu.js`. Pied de page : dans chaque page HTML (on ne le change que pour changer les vedettes).
 
 ## 5. Page d’accueil : ordre à respecter
 
@@ -176,6 +186,7 @@ Ne jamais changer la date de publication (`datePublished`). Modèle : `articles/
 
 **Cette fiche est obligatoire** : la recherche, les catégories et « À lire aussi » en dépendent.
 
+- [ ] **Menu** : si l’article ouvre une nouvelle catégorie, l’ajouter dans `js/menu.js`. Le pied de page ne change pas.
 - [ ] **`index.html`** : ajouter la carte en premier et **retirer la plus ancienne** (rester à 4).
 - [ ] **`pages/blog.html`** : ajouter la carte (ici, tous les articles restent).
 - [ ] **`sitemap.xml`** et **`llms.txt`** : ajouter l’adresse.
@@ -202,7 +213,7 @@ Ne jamais changer la date de publication (`datePublished`). Modèle : `articles/
 
 ## 11. Automatismes à ne pas retirer
 
-- **Catégories de l’accueil** : toujours **8**, sur 4 colonnes (Style de vie, Voyage, Tech, Travail, Littérature, Éducation, Culture, Santé). **Ne jamais en ajouter une à l’accueil.** Leurs compteurs sont automatiques.
+- **Catégories de l’accueil** : toujours **8**, sur 4 colonnes (Style de vie, Voyage, Technologie, Travail, Littérature, Éducation, Culture, Santé). **Ne jamais en ajouter une à l’accueil.** Leurs compteurs sont automatiques.
 - **Nouvelle catégorie** (exemple : Société) : il suffit de la mettre dans la fiche de l’article. Elle apparaît sur la page Blog, ouverte par « Tout voir », avec toutes les autres.
 - **Recherche** : elle ouvre la page indiquée dans la fiche.
 - **Contrôle** : avant chaque mise en ligne, exécuter `python3 outils/verifier.py`. Il doit répondre « Tout est conforme. » Sur téléphone, demander à l’assistant de le lancer.
@@ -243,3 +254,12 @@ Toute nouvelle règle de design ou de structure est ajoutée ici dans la même v
 - **Liens externes obligatoires** : tout article contient au moins 2 liens vers des sites faisant autorité (institutions, universités, organisations internationales, médias reconnus).
 - **Mots importants** : les mettre en valeur (`<strong>`) et les relier, à leur première occurrence, à une page d’un autre site fiable qui les définit ou traite du même thème.
 - **Changement de titre** : les compteurs sont rattachés au titre. Avant de publier un nouveau titre, exécuter `renommer_article` (`Base/16-renommer-article.sql`).
+
+### Liens dans les articles (obligatoire)
+
+Chaque article contient, dans son texte et ses sources :
+
+- **au moins 10 liens internes** (vers d’autres articles, catégories ou pages du site) ;
+- **au moins 10 liens externes** : des sources, ou des mots importants reliés à des pages pertinentes.
+
+Les liens du menu, de la colonne de droite et du pied de page ne comptent pas. Chaque lien doit être vérifié, en rapport avec le passage, et mener à une page qui existe. Ne pas répéter la même adresse pour atteindre le chiffre.
