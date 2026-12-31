@@ -1,0 +1,34 @@
+name: Me prévenir des avis, commentaires et messages
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notifications
+
+jobs:
+  prevenir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: .notif
+          key: notif-${{ github.run_id }}
+          restore-keys: notif-
+      - id: verif
+        run: python3 outils/notifier.py
+        env:
+          GMAIL_ADRESSE: ${{ secrets.GMAIL_ADRESSE }}
+          GMAIL_MOT_DE_PASSE: ${{ secrets.GMAIL_MOT_DE_PASSE }}
+          SUPABASE_CLE_SECRETE: ${{ secrets.SUPABASE_CLE_SECRETE }}
+      - if: steps.verif.outputs.change == '1'
+        uses: actions/cache/save@v4
+        with:
+          path: .notif
+          key: notif-${{ github.run_id }}
