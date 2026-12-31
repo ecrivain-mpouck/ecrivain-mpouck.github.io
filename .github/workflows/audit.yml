@@ -1,0 +1,26 @@
+name: Contrôler le site
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  controler:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier et auditer
+        run: |
+          {
+            echo "## Vérification"
+            echo '```'
+            python3 outils/verifier.py 2>&1 || true
+            echo '```'
+            echo "## Audit (chaque page doit afficher ok)"
+            echo '```'
+            python3 outils/audit.py 2>&1
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
