@@ -37,6 +37,7 @@
           <button type="button" data-vue="v-ab" aria-current="false">Abonnés</button>
           <button type="button" data-vue="v-profil" aria-current="false">Profil</button>
           <button type="button" data-vue="v-reg" aria-current="false">Réglages</button>
+          <button type="button" data-vue="v-audit" aria-current="false">Audit</button>
         </nav>
         <div id="contenu">
         <div class="vue" id="v-ana">
@@ -91,6 +92,15 @@
           <h2>Réglages</h2>
           <div id="reglages"></div>
           <p id="rmsg" role="status"></p>
+        </section>
+        </div>
+        <div class="vue" id="v-audit" hidden>
+        <section>
+          <h2>Audit du site</h2>
+          <p><small>Contrôle les pages en ligne. La syntaxe des scripts reste vérifiée par GitHub (onglet Actions).</small></p>
+          <button type="button" id="au-lancer">Lancer l’audit</button>
+          <p id="au-msg" role="status"></p>
+          <div id="au-resultat"></div>
         </section>
         </div>
         <div class="vue" id="v-com" hidden>
@@ -163,5 +173,6 @@
   <script src="js/reglages-admin.js"></script>
   <script src="js/analyse.js"></script>
     <script src="js/periode.js"></script>
+    <script src="js/audit.js"></script>
   </body>
 </html>

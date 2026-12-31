@@ -263,3 +263,7 @@ Chaque article contient, dans son texte et ses sources :
 - **au moins 10 liens externes** : des sources, ou des mots importants reliés à des pages pertinentes.
 
 Les liens du menu, de la colonne de droite et du pied de page ne comptent pas. Chaque lien doit être vérifié, en rapport avec le passage, et mener à une page qui existe. Ne pas répéter la même adresse pour atteindre le chiffre.
+
+## Audit dans l’administration
+
+- Onglet « Audit » de `admin.html` (`js/audit.js`) : contrôle les pages en ligne. Une nouvelle page hors `js/articles.js` doit être ajoutée à la liste `PAGES`.
