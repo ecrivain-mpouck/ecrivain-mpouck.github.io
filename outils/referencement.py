@@ -7,7 +7,7 @@ Si Supabase ne répond pas, aucune page n'est modifiée.
 import datetime as dt, html, json, pathlib, re, urllib.parse, urllib.request
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
-MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
+MOIS = "janv. févr. mars avril mai juin juillet août sept. oct. nov. déc.".split()
 CONGO = dt.timezone(dt.timedelta(hours=1))
 
 
@@ -38,7 +38,7 @@ def commentaire_html(c):
     nom = (c.get("nom") or "").strip() or "Anonyme"
     date = dt.datetime.fromisoformat(c["cree"].replace("Z", "+00:00"))
     d = date.astimezone(CONGO)
-    lisible = f"{d.day} {MOIS[d.month - 1]} {d.year} à {d:%H:%M}"
+    lisible = f"{'1er' if d.day == 1 else d.day} {MOIS[d.month - 1]} {d.year} à {d:%H:%M}"
     return (f'<article class="com"><div class="com-head">'
             f'<span class="com-avatar" aria-hidden="true">{e(nom[0].upper())}</span>'
             f'<div><b>{e(nom)}</b><time datetime="{e(c["cree"])}">{lisible}</time></div></div>'
