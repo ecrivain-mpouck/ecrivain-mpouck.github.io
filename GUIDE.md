@@ -25,6 +25,15 @@
 8. **Aucun mot de passe ni clé secrète** dans les fichiers : le site est public, ce guide aussi.
 9. **Le menu « Catégories » contient toutes les catégories qui ont au moins un article.** Le pied de page affiche 5 catégories vedettes, fixes : Éducation, Littérature, Société, Style de vie, Technologie. Pas de liste « Tous les articles » dans le pied de page.
 
+**La mesure avant tout** (règle prioritaire) : tout doit être mesuré, équilibré et concordant.
+
+- Deux blocs côte à côte ont la même largeur et la même hauteur.
+- Leurs bords s’alignent sur ceux du bloc situé au-dessus.
+- Titres, boutons et icônes d’une même rangée sont à la même hauteur ; au besoin, réduire la taille des boutons.
+- Avant de livrer, mesurer les positions sur téléphone et sur grand écran.
+
+**Scripts SQL** : tout script écrit ou exécuté dans Supabase est enregistré dans le dossier `Base/` du projet, sous un nom numéroté (`Base/18-sujet.sql`), sans mot de passe ni clé secrète.
+
 ## 2. Structure du projet
 
 | Emplacement | Rôle |
@@ -305,3 +314,12 @@ Créées automatiquement par outils/images_partage.py (GitHub Actions « Images 
 ## Images et Google
 
 Une image publiée garde le même nom et la même adresse. outils/sitemap_images.py signale les images de chaque page dans sitemap.xml (lancé par GitHub Actions).
+
+- **Partager** : chaque page de cours affiche les boutons de partage à la fin du cours. Ajouter `<script src="../js/partage.js"></script>` avant `</main>`.
+- **Liens des cours** : à la fin du cours, deux boutons « Continuer sur le blog » (liens internes) et « Pour aller plus loin » (liens externes), qui ouvrent une boîte de dialogue (bloc `liens-cours`).
+
+## Comptes lecteurs
+
+- `js/compte.js` (chargé par `js/menu.js`) : bouton « Inscription », cercle de profil, historique. Pages `pages/inscription.html` et `pages/profil.html`.
+- Base : `Base/17-comptes.sql`.
+- Inscriptions ouvertes (`OUVERT=true` dans `js/compte.js`) depuis le 1er janvier 2027, après vérification de `Base/17` et `Base/19`.
