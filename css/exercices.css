@@ -1,0 +1,31 @@
+.cp .exo h2{margin:18px 0 0;font:700 17px/1.35 Poppins,sans-serif;color:#222}
+.cp .exo .exo-but{flex:1;margin-top:8px;font-size:14px;line-height:1.55;color:#555}
+.cp .exo .exo-score{margin:12px 0;font-size:13px;font-weight:600;color:#555}
+.atelier{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(640px,100vw - 16px);height:fit-content;max-width:none;max-height:94vh;max-height:94dvh;padding:0;border:0;border-top:8px solid var(--c);border-radius:24px;background:#fff;color:#222;overflow:hidden}
+.atelier[open]{display:flex;flex-direction:column}
+.atelier::backdrop{background:rgba(10,20,30,.7)}
+.at-tete{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid #e6e9ec}
+.cp .at-tete .at-titre{margin:0;color:#222;font:700 17px/1.3 Poppins,sans-serif;text-align:left}
+.atelier button{font-family:Inter,sans-serif;cursor:pointer}
+.atelier button:disabled{cursor:default}
+.at-tete .fermer{flex:none;padding:8px 16px;border:1px solid #d5dadd;border-radius:30px;background:#fff;color:#222;font-size:14px;font-weight:600}
+.at-corps{min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px;text-align:center;line-height:1.6}
+.at-corps p{margin:0 0 14px}
+.at-rang,.at-aide{font-size:13px;color:#5d646c}
+.at-consigne{font-weight:600}
+.at-phrase{font-size:19px}
+.at-choix{display:grid;gap:10px}
+.at-choix button{padding:13px 16px;border:2px solid #d5dadd;border-radius:14px;background:#fff;color:#222;font-size:16px;font-weight:600}
+.atelier button.juste{border-color:#167c3a;background:#e4f5e9;color:#0d5c29}
+.atelier button.faux{border-color:#b3261e;background:#fdeceb;color:#8c1d18}
+.at-mots{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 6px;margin-bottom:16px;font-size:18px}
+.at-groupe{display:flex;align-items:center;gap:4px}
+.at-trou{width:30px;height:38px;padding:0;border:2px dashed #aab2b8;border-radius:8px;background:#fff;color:#222;font-size:24px;font-weight:700;line-height:1}
+.atelier textarea{box-sizing:border-box;width:100%;margin-bottom:14px;padding:12px;border:2px solid #d5dadd;border-radius:12px;font:16px/1.5 Inter,sans-serif;background:#fff;color:#222}
+.atelier .at-plein{display:block;margin:0 auto;padding:12px 24px;border:0;border-radius:30px;background:#0f4c47;color:#fff;font-size:15px;font-weight:600}
+.atelier .at-plein[hidden]{display:none}
+.at-avis:empty{display:none}
+.at-avis{margin-top:14px!important;padding:12px 14px;border-radius:12px}
+.at-avis.juste{background:#e4f5e9;color:#0d5c29}
+.at-avis.faux{background:#fdeceb;color:#8c1d18}
+.at-note{font:700 56px/1.2 "Roboto Condensed",sans-serif}

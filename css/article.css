@@ -38,3 +38,5 @@ html.livre main.art>p.premier::first-letter{float:left;font-size:3.3em;line-heig
 .art a.def,.art a.src{color:#0a6b62;font-weight:600;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .art a.def{text-decoration-style:dotted}
 .art .sources li{margin-bottom:8px}
+
+time{white-space:nowrap}
