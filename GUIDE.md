@@ -31,7 +31,7 @@
 |---|---|
 | `index.html` | Page d’accueil |
 | `articles/` | Une page HTML par article |
-| `pages/` | Blog, À propos, Contact, Confidentialité, Conditions |
+| `pages/` | Blog, Cours de français (`education.html`, menu « Pages »), À propos, Contact, Confidentialité, Conditions |
 | `css/style.css` | Design général |
 | `css/article.css` | Design des articles et colonne de droite |
 | `css/pages.css` | Design des pages secondaires |
@@ -75,8 +75,16 @@ Les noms de dossiers et de fichiers existants ne changent pas : des liens en dé
 
 - En-tête : logo, « ÉCRIVAIN-MPOUCK », slogan « Des idées qui inspirent », menu (Accueil, Blog, Catégories, Pages, Contact), recherche, « S’abonner ».
 - Pied de page : présentation, Liens rapides, Catégories, Assistance, Contact, droits réservés.
+- Fil d’Ariane (`div.wrap.fil`) sous l’en-tête des pages : maison, Accueil, ›, titre. À copier dans toute nouvelle page. **Jamais sur la page Blog ni sur les articles.**
+- Séparateur vert dégradé (3 px) sous l’en-tête de toutes les pages (`css/style.css`).
 - Une modification de l’en-tête ou du pied de page se répète sur **toutes** les pages.
 - Les listes de catégories sont écrites à la main. Menu : `js/menu.js`. Pied de page : dans chaque page HTML (on ne le change que pour changer les vedettes).
+
+- Tous les cours sont rangés dans le dossier `lecon/` (sans cédille, pour des adresses propres).
+- Chaque point d’un cours est dans une carte (classe `carte` : numéro sur deux chiffres, titre, texte, sans icône), avec une couleur différente (`style="--c:#…"`). Modèle : `lecon/cours-ponctuation.html`.
+- Cartes : sur une même ligne sur ordinateur (bloc `cartes`), toutes de la même hauteur. Texte dans `<div class="corps">` ; s’il dépasse, le bouton « Continuer la lecture » ouvre la carte entière dans une boîte de dialogue, jamais dans la page.
+- Exercices : plusieurs types par cours (`window.EXERCICES` dans la page, moteur `js/exercices.js`, styles `css/exercices.css`). Types : `choix`, `placer`, `ecrire`. Une carte par exercice, qui s’ouvre dans une boîte de dialogue, avec correction et score. Six exercices de préférence.
+- Les pages de cours sont aérées comme les articles : mêmes marges latérales, interlignes et espacements. **Pas de barre de progression** en haut.
 
 ## 5. Page d’accueil : ordre à respecter
 
@@ -267,3 +275,33 @@ Les liens du menu, de la colonne de droite et du pied de page ne comptent pas. C
 ## Audit dans l’administration
 
 - Onglet « Audit » de `admin.html` (`js/audit.js`) : contrôle les pages en ligne. Une nouvelle page hors `js/articles.js` doit être ajoutée à la liste `PAGES`.
+
+## Pages de cours
+
+- `pages/education.html` : une carte par cours ; un cours pas encore rédigé porte « Bientôt disponible » (sans lien). Quatre par ligne sur ordinateur. Chaque leçon a sa page `lecon/cours-nom.html`.
+- Fil d’Ariane obligatoire sous l’en-tête.
+- Le mouvement des couleurs des cartes est à conserver. L’animer avec `transform` seulement.
+- Quand il y aura plusieurs cours : 4 par ligne sur PC, panneau blanc alterné gauche/droite.
+- Bouton `.edu-btn` : modèle à vague, points, livre et flèche, aux verts du site.
+- Pourcentage réel : part des sections `<section>` de la leçon déjà parcourues (mémorisée sur l’appareil, 100 % = terminé).
+
+
+## Format des dates affichées
+
+janv., févr., sept., oct., nov., déc. sont abrégés ; mars, avril, mai, juin, juillet et août restent entiers. Exemple : 1er janv. 2027. L'attribut datetime reste au format AAAA-MM-JJ.
+
+## Règles SEO à respecter pour chaque nouvelle page
+
+- Métadescription : unique, entre 120 et 160 caractères espaces compris (environ 20 à 25 mots). Reprendre le même texte dans og:description.
+- Un seul H1 par page. Les notions et les titres des exercices sont en H2.
+- Pied de page : le nom du blog n'est pas un titre (<p class="pied-nom">).
+- Exercices : écrire les cartes (titre en H2) directement dans .exo-liste, dans le même ordre que window.EXERCICES. Le titre de la fenêtre est un <p class="at-titre">.
+- Chaque leçon : données structurées LearningResource (nom, description, notions enseignées, auteur, date de mise à jour).
+
+## Images de partage
+
+Créées automatiquement par outils/images_partage.py (GitHub Actions « Images de partage »). Texte facultatif : <meta name="partage:texte" content="Question|Invitation">.
+
+## Images et Google
+
+Une image publiée garde le même nom et la même adresse. outils/sitemap_images.py signale les images de chaque page dans sitemap.xml (lancé par GitHub Actions).
