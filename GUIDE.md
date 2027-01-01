@@ -330,3 +330,5 @@ Une image publiée garde le même nom et la même adresse. outils/sitemap_images
 ## Phrases d’exemple suivies d’une explication
 
 Dans les cartes d’exemple des leçons, la phrase étudiée porte la classe `phr` (gras, plus foncée). L’explication placée dessous reste en texte normal.
+
+**Visages des votants** (Base/20-visages.sql) : sur les cartes, 3 images au plus, sans « +n », remplacent le nombre de votes ; le nombre exact se lit dans l’article, après un clic sur la note, avec 3 images puis « +n » juste en dessous. Photo du compte, sinon image de `img/visages/`.
