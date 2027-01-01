@@ -3,3 +3,5 @@
 /* bouton hamburger (pages sans main.js, blog.js ni article.js) */
 (()=>{const b=document.querySelector("#burger"),n=document.querySelector("#nav");
 if(b&&n&&!b.onclick)b.onclick=()=>b.setAttribute("aria-expanded",n.classList.toggle("open"))})();
+
+;document.head.append(Object.assign(document.createElement("script"),{src:(/\/(pages|articles|lecon)\//.test(location.pathname)?"../":"")+"js/compte.js"}));
