@@ -6,7 +6,7 @@ const iso=x=>x.toISOString().slice(0,10);
 const jour=s=>new Date(s+"T12:00:00Z");
 const aujourdhui=()=>jour(new Date().toLocaleDateString("sv-SE",{timeZone:TZ}));
 const plus=(x,n)=>{const y=new Date(x);y.setUTCDate(y.getUTCDate()+n);return y};
-const fmt=(s,o={day:"numeric",month:"short",year:"numeric"})=>s?jour(s).toLocaleDateString("fr-FR",{...o,timeZone:"UTC"}):"–";
+const fmt=(s,o={day:"numeric",month:"short",year:"numeric"})=>s?jour(s).toLocaleDateString("fr-FR",{...o,timeZone:"UTC"}).replace("avr.","avril").replace("juil.","juillet"):"–";
 const fiches=()=>Object.entries(window.DEMO||{}).map(([titre,f])=>({titre,cat:f.cat,url:f.url,page:f.url.split("/").pop()}));
 const titre=p=>fiches().find(f=>f.page===p)?.titre||nomPage(p);
 const somme=l=>l.reduce((s,x)=>s+x.n,0);
@@ -162,7 +162,7 @@ function fiche(){
   const t=titre(article),f=fiches().find(x=>x.page===article),n=D.notes.find(x=>x.article===t),c=D.commentaires.find(x=>x.article===t);
   const date=el("small",""),tete=boite("",el("h2",t),date,chiffres([["Vues",D.total.vues],["Visiteurs",D.total.visiteurs],["Note",n?n.moyenne+"/5 ("+n.n+")":"–"],["Commentaires",c?.n||0]]));
   if(f){const a=el("a","Voir l’article ↗");a.href=f.url.replace(/^\//,"");a.target="_blank";a.rel="noopener";tete.append(a);
-    lireArticles().then(l=>{const x=l.find(y=>y.page===article);x&&(date.textContent="Publié le "+fmt(x.date,{day:"numeric",month:"long",year:"numeric"})+" · environ "+nombre(x.mots)+" mots")})}
+    lireArticles().then(l=>{const x=l.find(y=>y.page===article);x&&(date.textContent="Publié le "+fmt(x.date)+" · environ "+nombre(x.mots)+" mots")})}
   const reste=trafic().filter((_,i)=>i>1);
   return[bouton("‹ Retour aux statistiques",()=>ouvrir(null),"a-retour"),tete,quatorze(),semaines(),calendrier("Mois et années"),calendrier("Vues par jour en moyenne",true),boite("Jour et heure les plus populaires",populaire()),el("p","Les rubriques suivantes portent sur la période choisie en haut.","vide"),...reste];
 }

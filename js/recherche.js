@@ -3,12 +3,12 @@
 const champ=document.querySelector("#search"),compte=document.querySelector("#rcompte"),zone=document.querySelector("#rliste");
 const net=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’']/g," ");
 const mots=t=>net(t).split(/[^a-z0-9]+/).filter(Boolean);
-const liste=articles.map(a=>({titre:a[0],resume:a[1],plus:a.slice(2).join(" "),fiche:window.DEMO?.[a[0]]})).filter(a=>a.fiche);
+const liste=articles.map(a=>({titre:a[0],resume:a[1],plus:a.slice(2).join(" "),fiche:window.DEMO?.[a[0]]})).filter(a=>a.fiche).concat((window.COURS||[]).map(c=>({titre:c[0],resume:c[1],plus:c[2],fiche:{cat:"Cours de français",url:c[3],img:"/img/logo-stylo.webp"}})));
 /* texte complet, sans les sources ni les commentaires ; si la lecture échoue, le résumé suffit */
 const textes=Promise.all(liste.map(async a=>{
   try{const r=await fetch("../"+a.fiche.url);if(!r.ok)return;
     const d=new DOMParser().parseFromString((await r.text()).replace(/<!--ref:[\s\S]*?<!--\/ref:[^>]*-->/g,""),"text/html");
-    a.texte=[...d.querySelectorAll(".art h2, .art h3, .art p, .art li")].filter(x=>!x.closest(".art-box, .art-side")).map(x=>x.textContent).join(" ");
+    a.texte=[...d.querySelectorAll(".art h2, .art h3, .art p, .art li, .cp section h2, .cp section p, .cp section li")].filter(x=>!x.closest(".art-box, .art-side")).map(x=>x.textContent).join(" ");
   }catch{}
 }));
 let tour=0;
@@ -23,7 +23,7 @@ async function chercher(){
     for(const m of q){const c=champs.find(([l])=>l.some(x=>x.startsWith(m)));if(!c)return null;score+=c[1]}
     return{a,score};
   }).filter(Boolean).sort((x,y)=>y.score-x.score);
-  compte.textContent=res.length?res.length+" résultat"+(res.length>1?"s":"")+" pour « "+champ.value.trim()+" »":"Aucun article trouvé pour « "+champ.value.trim()+" ». Essayez un autre mot.";
+  compte.textContent=res.length?res.length+" résultat"+(res.length>1?"s":"")+" pour « "+champ.value.trim()+" »":"Aucun résultat pour « "+champ.value.trim()+" ». Essayez un autre mot.";
   res.forEach(({a})=>{
     const lien=document.createElement("a"),img=document.createElement("img"),bloc=document.createElement("span");
     lien.href="../"+a.fiche.url;img.src=".."+a.fiche.img;img.alt="";img.loading="lazy";

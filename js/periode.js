@@ -1,7 +1,7 @@
 /* Menu dépliable de la période (onglet « Analyse ») */
 (()=>{
 const s=$("#a-per"),choix=$("#a-choix"),liste=$("#a-liste"),debut=$("#a-debut"),fin=$("#a-fin");
-const date=(v,o)=>new Date(v+"T12:00:00Z").toLocaleDateString("fr-FR",{...o,timeZone:"UTC"});
+const date=(v,o)=>new Date(v+"T12:00:00Z").toLocaleDateString("fr-FR",{...o,timeZone:"UTC"}).replace("avr.","avril").replace("juil.","juillet");
 const complet={day:"numeric",month:"short",year:"numeric"};
 function ouvrir(oui){liste.hidden=!oui;choix.setAttribute("aria-expanded",oui)}
 function afficher(){

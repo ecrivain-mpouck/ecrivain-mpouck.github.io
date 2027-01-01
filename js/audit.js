@@ -1,7 +1,7 @@
 /* Onglet « Audit » : contrôle les pages en ligne, directement dans le navigateur (mêmes points que outils/audit.py) */
 (()=>{
 const bouton=document.querySelector("#au-lancer"),etat=document.querySelector("#au-msg"),zone=document.querySelector("#au-resultat");
-const PAGES=["index.html","404.html","pages/blog.html","pages/a-propos.html","pages/contact.html","pages/avis.html","pages/recherche.html","pages/conditions.html","pages/confidentialite.html","pages/desabonnement.html"];
+const PAGES=["index.html","404.html","pages/blog.html","pages/education.html","lecon/cours-ponctuation.html","pages/a-propos.html","pages/contact.html","pages/avis.html","pages/recherche.html","pages/conditions.html","pages/confidentialite.html","pages/desabonnement.html"];
 const racine=new URL("./",location.href),tetes=new Map();
 const tete=u=>tetes.get(u)||tetes.set(u,fetch(u,{method:"HEAD",cache:"no-store"})).get(u);
 const creer=(n,t="")=>{const e=document.createElement(n);e.textContent=t;return e};
