@@ -325,3 +325,4 @@ Une image publiée garde le même nom et la même adresse. outils/sitemap_images
 - Inscriptions ouvertes (`OUVERT=true` dans `js/compte.js`) depuis le 1er janvier 2027, après vérification de `Base/17` et `Base/19`.
 
 - **Cours** : mêmes règles de liens que les articles (10 liens internes et 10 externes au moins, dans le texte et les sources) ; **chaque source a un lien**, sans exception.
+- **Exemples d’un cours** : carte blanche `.exm`, crochet de couleur en haut à droite (rose, bleu, violet, orange à tour de rôle), sans aplat ni icône. « À retenir » et « Remarque » gardent l’encadré gris.
