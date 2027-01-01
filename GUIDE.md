@@ -326,3 +326,7 @@ Une image publiée garde le même nom et la même adresse. outils/sitemap_images
 
 - **Cours** : mêmes règles de liens que les articles (10 liens internes et 10 externes au moins, dans le texte et les sources) ; **chaque source a un lien**, sans exception.
 - **Exemples d’un cours** : carte blanche `.exm`, crochet de couleur en haut à droite (rose, bleu, violet, orange à tour de rôle), sans aplat ni icône. « À retenir » et « Remarque » gardent l’encadré gris.
+
+## Phrases d’exemple suivies d’une explication
+
+Dans les cartes d’exemple des leçons, la phrase étudiée porte la classe `phr` (gras, plus foncée). L’explication placée dessous reste en texte normal.
