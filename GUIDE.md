@@ -323,3 +323,5 @@ Une image publiée garde le même nom et la même adresse. outils/sitemap_images
 - `js/compte.js` (chargé par `js/menu.js`) : bouton « Inscription », cercle de profil, historique. Pages `pages/inscription.html` et `pages/profil.html`.
 - Base : `Base/17-comptes.sql`.
 - Inscriptions ouvertes (`OUVERT=true` dans `js/compte.js`) depuis le 1er janvier 2027, après vérification de `Base/17` et `Base/19`.
+
+- **Cours** : mêmes règles de liens que les articles (10 liens internes et 10 externes au moins, dans le texte et les sources) ; **chaque source a un lien**, sans exception.

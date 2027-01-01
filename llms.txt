@@ -18,6 +18,6 @@
 
 - [Blog](https://ecrivain-mpouck.github.io/pages/blog.html)
 - [Cours de français](https://ecrivain-mpouck.github.io/pages/education.html)
-- [La ponctuation](https://ecrivain-mpouck.github.io/lecon/cours-ponctuation.html)
+- [La ponctuation en français : règles, signes, usages et exemples](https://ecrivain-mpouck.github.io/lecon/cours-ponctuation.html)
 - [À propos](https://ecrivain-mpouck.github.io/pages/a-propos.html)
 - [Contact](https://ecrivain-mpouck.github.io/pages/contact.html)
