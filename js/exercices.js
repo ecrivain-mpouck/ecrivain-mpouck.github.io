@@ -5,11 +5,11 @@
  if(!liste||!boite||!window.EXERCICES)return;
  var corps=boite.querySelector('.at-corps'),nom=boite.querySelector('.at-titre'),
      couleurs=['#12b5ad','#f26b2e','#1676b6','#c3004a','#e09400','#6a4bc4'],
-     cle='exo:'+location.pathname.split('/').pop().replace('.html','')+':';
+     cle='exo2:'+location.pathname.split('/').pop().replace('.html','')+':';
  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
  function lire(i){try{return localStorage.getItem(cle+i)}catch(e){return null}}
  function noter(i,v){try{if(!(+lire(i)>v))localStorage.setItem(cle+i,v)}catch(e){}}
- function net(t){return t.replace(/['’]/g,'’').replace(/\s*([?!:;])/g,' $1').replace(/\s*([,.])/g,'$1 ').replace(/\s+/g,' ').trim()}
+ function net(t){return t.replace(/"([^"]*)"/g,'« $1 »').replace(/«\s*/g,'« ').replace(/\s*»/g,' »').replace(/['’]/g,'’').replace(/\s*([?!:;])/g,' $1').replace(/\s*([,.])/g,'$1 ').replace(/\s+/g,' ').trim()}
 
  EXERCICES.forEach(function(ex,i){
   var c=liste.children[i];
@@ -50,7 +50,7 @@
      };
     });
    }else if(ex.type==='placer'){
-    var phrase=el('div','at-mots'),signes=['','.',',','?'],trous=[];
+    var phrase=el('div','at-mots'),signes=['','.',',',';','?','!'],trous=[];
     q.mots.split(' ').forEach(function(m){
      var g=el('span','at-groupe'),t=el('button','at-trou');t.type='button';
      t.setAttribute('aria-label','Signe après « '+m+' » : aucun');
@@ -60,7 +60,7 @@
      };
      g.append(el('span','',m),t);phrase.appendChild(g);trous.push(t);
     });
-    zone.append(el('p','at-aide','Touche une case plusieurs fois : point, virgule, point d’interrogation, puis vide.'),phrase);
+    zone.append(el('p','at-aide','Touche une case plusieurs fois : point, virgule, point-virgule, interrogation, exclamation, puis vide.'),phrase);
     valider(function(){
      var juste=true;
      trous.forEach(function(t,n){var bon=q.signes[n]||'';if(t.textContent!==bon){juste=false;t.classList.add('faux')}else if(bon)t.classList.add('juste')});

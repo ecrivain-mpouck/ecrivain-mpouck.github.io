@@ -6,4 +6,4 @@ document.querySelectorAll(".cats a").forEach(a=>{const k=n[a.querySelector("b").
 window.CATEGORIES=["Style de vie","Voyage","Technologie","Travail","Littérature","Éducation","Culture","Santé"];
 
 /* Cours trouvables par la recherche (ajouter une ligne à chaque nouveau cours) : titre, résumé, mots-clés, adresse */
-window.COURS=[["La ponctuation","Cours de français : le point, la virgule et le point d’interrogation.","cours leçon français éducation ponctuation point virgule interrogation exercices","lecon/cours-ponctuation.html"]];
+window.COURS=[["La ponctuation en français : règles, signes, usages et exemples","Découvrez les règles de ponctuation en français : virgule, point, deux-points, guillemets, tirets, espaces, exemples pratiques et exercices corrigés.","guillemets tirets deux-points cours leçon français éducation ponctuation point virgule interrogation exercices","lecon/cours-ponctuation.html"]];
