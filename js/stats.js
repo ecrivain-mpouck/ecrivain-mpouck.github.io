@@ -5,8 +5,43 @@ addEventListener("DOMContentLoaded",()=>{const bloc=document.querySelector("#rat
 /* la ligne déjà écrite dans la page (outils/referencement.py) est réutilisée */
 const ligne=document.querySelector("#nb-notes")||Object.assign(document.createElement("p"),{id:"nb-notes",hidden:true});bloc.querySelector("div").after(ligne);
 let n;const afficher=()=>{if(typeof n!=="number")return;const m=statsData?.[titre]?.note;
-ligne.textContent=n===0?"Personne n’a encore noté cet article.":(m!=null?"Note moyenne : "+String(m).replace(".",",")+"/5 · ":"")+(n===1?"1 personne a noté cet article.":n.toLocaleString("fr-FR")+" personnes ont noté cet article.");ligne.hidden=false};
+ligne.dataset.total=n;ligne.textContent=n===0?"Personne n’a encore noté cet article.":(m!=null?"Note moyenne : "+String(m).replace(".",",")+"/5 · ":"")+(n===1?"1 personne a noté cet article.":n.toLocaleString("fr-FR")+" personnes ont noté cet article.");ligne.hidden=false};
 const maj=()=>sb("rpc/nombre_notes",{p_article:titre}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(t=>{n=t,afficher()}).catch(()=>{});
 /* le message d'état change après un vote : on recompte */
 new MutationObserver(()=>{maj(),refreshStats()}).observe(bloc.querySelector('[role="status"]'),{childList:true});
 onStats(afficher),refreshers.push(maj),maj()});
+
+/* Visages des votants sur les cartes, à la place du nombre entre parenthèses */
+(()=>{
+const racine=new URL("../",document.currentScript.src).href;
+let visages=load("visages")||{},marque=load("visages_marque"),envoi=false;
+document.head.append(Object.assign(document.createElement("style"),{textContent:".votants{display:flex;justify-content:flex-start;align-items:center;margin:8px 0}.votants[hidden]{display:none}.votants img{width:34px;height:34px;flex:none;margin:0;padding:0;border-radius:50%;border:2px solid #fff;object-fit:cover;background:#d9efec}.votants img+img{margin-left:-10px}.votants small{margin-left:6px;font-weight:600}.visages{display:inline-flex;align-items:center}.post.pcard .stats .visages img{width:1.4em;height:1.4em;flex:none;margin:0;padding:0;aspect-ratio:1;border-radius:50%;border:2px solid #fff;object-fit:cover;background:#d9efec}.post.pcard .stats .visages img+img{margin-left:-.65em}"}));
+const poser=()=>{document.querySelectorAll(".post .stats > div:first-child").forEach(d=>{
+ const t=d.lastChild,m=t?.nodeType===3&&t.textContent.match(/^(.+) \((\d+)\)$/);
+ const liste=visages[d.closest(".post").querySelector("h3")?.textContent.trim()];
+ if(!m||!liste)return;
+ const zone=document.createElement("span"),total=+m[2];zone.className="visages";
+ zone.setAttribute("role","img");zone.setAttribute("aria-label",total+(total>1?" votants":" votant"));
+ liste.forEach(v=>{const i=new Image;i.alt="";i.src=v.photo||racine+"img/visages/"+v.image+".svg";zone.append(i)});
+ t.textContent=m[1];d.append(zone)});
+/* dans l’article : 3 visages puis « +n » sous le nombre de votants */
+const ligne=document.querySelector("#nb-notes"),titre=document.querySelector(".art h1")?.textContent.trim();
+const total=+ligne?.dataset.total||0,faces=(visages[titre]||[]).slice(0,total);
+let bande=document.querySelector(".votants");
+const cle=total+JSON.stringify(faces);
+if(!ligne||bande?.dataset.cle===cle)return;
+if(!bande){bande=Object.assign(document.createElement("div"),{className:"votants"});bande.setAttribute("aria-hidden","true");ligne.after(bande)}
+bande.dataset.cle=cle;bande.hidden=!faces.length;
+bande.replaceChildren(...faces.map(v=>Object.assign(new Image,{alt:"",src:v.photo||racine+"img/visages/"+v.image+".svg"})));
+if(total>faces.length)bande.append(Object.assign(document.createElement("small"),{textContent:"+"+(total-faces.length)}));
+};
+const charger=()=>{
+ const m=Object.entries(statsData||{}).map(([a,s])=>a+":"+(s.notes||0)).join("|");
+ if(envoi||(m===marque&&Date.now()-(load("visages_heure")||0)<6e5))return;envoi=true;
+ sb("rpc/visages_notes",{}).then(r=>r.ok?r.json():Promise.reject()).then(l=>{
+  visages={};l.forEach(v=>(visages[v.article]||=[]).push(v));marque=m;save("visages",visages);save("visages_marque",m);save("visages_heure",Date.now());
+  /* redessine les cartes déjà décorées */
+  document.querySelectorAll(".visages").forEach(z=>{const n=z.parentNode,t=z.previousSibling;t.textContent+=" ("+z.getAttribute("aria-label").split(" ")[0]+")";z.remove()});poser()
+ }).catch(()=>{}).finally(()=>envoi=false)};
+addEventListener("DOMContentLoaded",()=>{new MutationObserver(poser).observe(document.body,{childList:true,subtree:true,characterData:true});onStats(()=>{charger();poser()})});
+})();

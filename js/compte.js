@@ -68,6 +68,11 @@ if(titre&&s){
  fin&&new IntersectionObserver(e=>{if(!lu&&e[0].isIntersecting&&scrollY>200){lu=true;noter("lu",titre,url)}}).observe(fin);
  window.fetch=async(u,o)=>{const r=await brut(u,o),a=String(u);if(r.ok&&a.includes("rpc/noter"))noter("aime",titre,url);if(r.ok&&a.includes("rpc/commenter")){let t="";try{t=JSON.parse(o.body).p_texte||""}catch{}noter("commente",titre,url,t)}return r}}
 
+/* Relie les notes de cet appareil au compte : la photo apparaît alors sur les cartes */
+const lier=()=>{const v=localStorage.getItem("visiteur");if(s&&v)api("rpc/lier_visiteur",{method:"POST",body:JSON.stringify({p_visiteur:v})}).catch(()=>{})};
+lier();
+document.addEventListener("click",e=>{e.target.closest("#rate button, .ac-aime")&&setTimeout(lier,3000)});
+
 /* Pages Inscription et Profil */
 const zone=document.querySelector("#compte-page");if(!zone)return;
 const msg=h("p",{role:"status"});
